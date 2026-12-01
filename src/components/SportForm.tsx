@@ -26,7 +26,9 @@ export function SportForm({ onAddSport }: SportFormProps) {
                 value={name}
                 onChange={(event) => setName(event.currentTarget.value)}>
             </input>
-            <button onClick={handleAddSport}>
+            <button 
+                disabled={name.trim().length === 0}
+                onClick={handleAddSport}>
                 Sportág hozzáadása
             </button>
         </div>

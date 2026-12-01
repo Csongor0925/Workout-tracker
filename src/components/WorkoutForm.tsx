@@ -39,7 +39,7 @@ export function WorkoutForm({ sports, onAddWorkout }: WorkoutFormProps) {
                     </option>
                 ))}
             </select>
-            <button 
+            <button
                 disabled={selectedSportId === null || name.trim().length === 0}
                 onClick={handleAddWorkout}>
                 Edzés hozzáadása
