@@ -22,6 +22,7 @@ export type Training = {
     date: string;
     duration: number;
     workoutId: number;
+    title: string;
     description?: string;
 }
 
@@ -67,6 +68,7 @@ export function App() {
         }
 
         setSports([...sports, newSport]);
+        alert("A sportág hozzáadása a rendszerhez sikeresen megtörtént!");
     }
 
     function addWorkout(sportId: number, name: string) {
@@ -82,14 +84,16 @@ export function App() {
         }
 
         setWorkouts([...workouts, newWorkout]);
+        alert("Az edzéssablon hozzáadása a rendszerhez sikeresen megtörtént!");
     }
 
-    function addTraining(date: string, duration: number, workoutId: number, description?: string) {
+    function addTraining(date: string, duration: number, workoutId: number, title: string, description?: string) {
         const newTraining: Training = {
             id: Math.max(0, ...trainings.map(training => training.id)) + 1,
             date: date,
             duration: duration,
             workoutId: workoutId,
+            title: title,
             description: description
         }
 
@@ -99,6 +103,7 @@ export function App() {
         }
 
         setTrainings([...trainings, newTraining]);
+        alert("Az edzés hozzáadása a rendszerhez sikeresen megtörtént!");
     }
 
     function deleteSports(sportId: number) {

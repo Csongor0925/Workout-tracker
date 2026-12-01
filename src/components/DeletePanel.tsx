@@ -104,7 +104,7 @@ export function DeletePanel({ sports, workouts, trainings, onDeleteSport, onDele
                 {selectedType === "training" &&
                     trainings.map(training => (
                         <option key={training.id} value={training.id}>
-                            {training.date} - {training.duration} perc
+                            {training.date} - {training.title}
                         </option>
                     ))
                 }
