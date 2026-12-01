@@ -110,6 +110,7 @@ export function App() {
         }
 
         setSports(sports.filter(sport => sport.id !== sportId));
+        alert("A sportág sikeresen törölve lett!");
     }
 
     function deleteWorkouts(workoutId: number) {
@@ -121,10 +122,12 @@ export function App() {
         }
 
         setWorkouts(workouts.filter(workout => workout.id !== workoutId));
+        alert("Az edzéssablon sikeresen törölve lett!");
     }
 
     function deleteTrainings(trainingId: number) {
         setTrainings(trainings.filter(training => training.id !== trainingId));
+        alert("Az edzés sikeresen törölve lett!");
     }
 
     return (

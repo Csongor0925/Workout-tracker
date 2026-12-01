@@ -16,6 +16,26 @@ export function DeletePanel({ sports, workouts, trainings, onDeleteSport, onDele
     const [selectedType, setSelectedType] = useState("sport");
     const [selectedId, setSelectedId] = useState<number | null>(null);
 
+    function handleDelete() {
+        if (selectedId === null) {
+            return;
+        }
+
+        if (!window.confirm("Biztosan törölni szeretnéd?")) {
+            return;
+        }
+
+        if (selectedType === "sport") {
+            onDeleteSport(selectedId);
+        } else if (selectedType === "workout") {
+            onDeleteWorkout(selectedId);
+        } else if (selectedType === "training") {
+            onDeleteTraining(selectedId);
+        }
+
+        setSelectedId(null);
+    }
+
     return (
         <div className="deletePanel">
             <h2>Válaszd ki, hogy mit szeretnél törölni</h2>
@@ -89,6 +109,11 @@ export function DeletePanel({ sports, workouts, trainings, onDeleteSport, onDele
                     ))
                 }
             </select>
+            <button 
+                disabled={selectedId === null}
+                onClick={handleDelete}>
+                Törlés  
+            </button>
         </div>
     )
 }
