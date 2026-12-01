@@ -4,6 +4,7 @@ import { Menu } from "./components/Menu";
 import { SportForm } from './components/SportForm';
 import { WorkoutForm } from './components/WorkoutForm';
 import { TrainingForm } from './components/TrainingForm';
+import { DeletePanel } from './components/DeletePanel';
 
 export type Sport = {
     id: number;
@@ -56,7 +57,7 @@ export function App() {
 
     function addSport(name: string) {
         const newSport: Sport = {
-            id: sports.length + 1,
+            id: Math.max(0, ...sports.map(sport => sport.id)) + 1,
             name: name
         }
 
@@ -70,7 +71,7 @@ export function App() {
 
     function addWorkout(sportId: number, name: string) {
         const newWorkout: Workout = {
-            id: workouts.length + 1,
+            id: Math.max(0, ...workouts.map(workout => workout.id)) + 1,
             name: name,
             sportId: sportId
         }
@@ -85,7 +86,7 @@ export function App() {
 
     function addTraining(date: string, duration: number, workoutId: number, description?: string) {
         const newTraining: Training = {
-            id: trainings.length + 1,
+            id: Math.max(0, ...trainings.map(training => training.id)) + 1,
             date: date,
             duration: duration,
             workoutId: workoutId,
@@ -98,6 +99,32 @@ export function App() {
         }
 
         setTrainings([...trainings, newTraining]);
+    }
+
+    function deleteSports(sportId: number) {
+        const hasWorkouts = workouts.some(workout => workout.sportId === sportId);
+
+        if (hasWorkouts) {
+            alert("Nem lehet törölni a sportágat, mert tartozik hozzá edzéssablon!");
+            return;
+        }
+
+        setSports(sports.filter(sport => sport.id !== sportId));
+    }
+
+    function deleteWorkouts(workoutId: number) {
+        const hasTrainigs = trainings.some(training => training.workoutId === workoutId);
+
+        if (hasTrainigs) {
+            alert("Nem lehet törölni az edzéssablont, mert tartozik hozzá edzés!");
+            return;
+        }
+
+        setWorkouts(workouts.filter(workout => workout.id !== workoutId));
+    }
+
+    function deleteTrainings(trainingId: number) {
+        setTrainings(trainings.filter(training => training.id !== trainingId));
     }
 
     return (
@@ -128,6 +155,17 @@ export function App() {
                     sports={sports}
                     workouts={workouts}
                     onAddTraining={addTraining} />
+            )}
+
+            {page === "deletes" && (
+                <DeletePanel
+                    sports={sports}
+                    workouts={workouts}
+                    trainings={trainings}
+                    onDeleteSport={deleteSports}
+                    onDeleteWorkout={deleteWorkouts}
+                    onDeleteTraining={deleteTrainings}
+                />
             )}
         </>
     )

@@ -26,6 +26,9 @@ export function Menu({ onPageChange }: MenuProps) {
             <button onClick={() => onPageChange("goals")}>
                 Célok megtekintése
             </button>
+             <button onClick={() => onPageChange("deletes")}>
+                Meglévő sportok, edzéssablonok és edzések törlése
+            </button>
         </div>
     )
 }
