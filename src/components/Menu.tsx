@@ -1,0 +1,31 @@
+export type MenuProps = {
+    onPageChange: (pageName: string) => void;
+}
+
+
+export function Menu({ onPageChange }: MenuProps) {
+
+    return (
+        <div className="menu">
+            <h1>Üdvözöllek a főoldalon. Kérlek válassz egy menüpontot</h1>
+            <button onClick={() => onPageChange("sport")}>
+                Új Sportág hozzáadása
+            </button>
+            <button onClick={() => onPageChange("workout")}>
+                Új workout sablon hozzáadása
+            </button>
+            <button onClick={() => onPageChange("training")}>
+                Új edzés hozzáadása
+            </button>
+            <button onClick={() => onPageChange("statistics")}>
+                Statisztikák megnyitása
+            </button>
+            <button onClick={() => onPageChange("history")}>
+                Edzéstörténet megnyitása
+            </button>
+            <button onClick={() => onPageChange("goals")}>
+                Célok megtekintése
+            </button>
+        </div>
+    )
+}
