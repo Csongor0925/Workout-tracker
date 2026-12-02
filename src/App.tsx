@@ -5,6 +5,7 @@ import { SportForm } from './components/SportForm';
 import { WorkoutForm } from './components/WorkoutForm';
 import { TrainingForm } from './components/TrainingForm';
 import { DeletePanel } from './components/DeletePanel';
+import { TrainingHistory } from './components/TrainingHistory';
 
 export type Sport = {
     id: number;
@@ -77,7 +78,7 @@ export function App() {
             name: name,
             sportId: sportId
         }
-        
+
         if (workouts.some(workout => workout.name.toLowerCase() === newWorkout.name.toLowerCase() && workout.sportId === sportId)) {
             alert("Ez az edzés már létezik a kiválasztott sportágban!");
             return;
@@ -148,21 +149,57 @@ export function App() {
             )}
 
             {page === "sport" && (
-                <SportForm
-                    onAddSport={addSport} />
+                <div>
+                    <SportForm
+                        onAddSport={addSport} />
+
+                    <button
+                        onClick={() => setPage("workout")}>
+                        Ugrás az edzéssablonokhoz
+                    </button>
+
+                    <button
+                        onClick={() => setPage("training")}>
+                        Ugrás az edzésekhez
+                    </button>
+                </div>
             )}
 
             {page === "workout" && (
-                <WorkoutForm
-                    sports={sports}
-                    onAddWorkout={addWorkout} />
+                <div>
+                    <WorkoutForm
+                        sports={sports}
+                        onAddWorkout={addWorkout} />
+
+                    <button
+                        onClick={() => setPage("sport")}>
+                        Vissza a sportágakhoz
+                    </button>
+
+                    <button
+                        onClick={() => setPage("training")}>
+                        Ugrás az edzésekhez
+                    </button>
+                </div>
             )}
 
             {page === "training" && (
-                <TrainingForm
-                    sports={sports}
-                    workouts={workouts}
-                    onAddTraining={addTraining} />
+                <div>
+                    <TrainingForm
+                        sports={sports}
+                        workouts={workouts}
+                        onAddTraining={addTraining} />
+
+                    <button
+                        onClick={() => setPage("sport")}>
+                        Vissza a sportágakhoz
+                    </button>
+
+                    <button
+                        onClick={() => setPage("workout")}>
+                        Vissza az edzéssablonokhoz
+                    </button>
+                </div>
             )}
 
             {page === "deletes" && (
@@ -175,7 +212,14 @@ export function App() {
                     onDeleteTraining={deleteTrainings}
                 />
             )}
+
+            {page === "history" && (
+                <TrainingHistory
+                    trainings={trainings}
+                    workouts={workouts}
+                    sports={sports}
+                />
+            )}
         </>
     )
 }
-
