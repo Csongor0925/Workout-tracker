@@ -24,6 +24,9 @@ export function Menu({ onPageChange }: MenuProps) {
                 Edzéstörténet megnyitása
             </button>
             <button onClick={() => onPageChange("goals")}>
+                Cél hozzáadása a rendszerhez
+            </button>
+             <button onClick={() => onPageChange("goalsList")}>
                 Célok megtekintése
             </button>
              <button onClick={() => onPageChange("deletes")}>

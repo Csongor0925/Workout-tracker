@@ -6,6 +6,7 @@ import { WorkoutForm } from './components/WorkoutForm';
 import { TrainingForm } from './components/TrainingForm';
 import { DeletePanel } from './components/DeletePanel';
 import { TrainingHistory } from './components/TrainingHistory';
+import { GoalsPanel } from './components/GoalsPanel';
 
 export type Sport = {
     id: number;
@@ -27,6 +28,24 @@ export type Training = {
     description?: string;
 }
 
+export type Goal = {
+    id: number;
+    workoutId: number;
+    title: string;
+    remark?: string;
+    timeOfCreation: string;
+}
+
+export type CountGoal = Goal & {
+    targetCount: number;
+    weeklyCount: number;
+}
+
+export type DeadlineGoal = Goal & {
+    targetCount: number;
+    deadline: string;
+}
+
 export function App() {
     const [sports, setSports] = useState<Sport[]>(() => {
         const savedSports = localStorage.getItem("sports");
@@ -42,7 +61,17 @@ export function App() {
         const savedTrainings = localStorage.getItem("trainings");
         return savedTrainings ? JSON.parse(savedTrainings) : [];
     });
-    //const [goals, setGoals] = useState<Goal[]>([]);
+
+    const [countGoals, setCountGoals] = useState<CountGoal[]>(() => {
+        const savedCountGoals = localStorage.getItem("countGoals");
+        return savedCountGoals ? JSON.parse(savedCountGoals) : [];
+    });
+
+    const [deadlineGoals, setDeadlineGoals] = useState<DeadlineGoal[]>(() => {
+        const savedDeadlineGoals = localStorage.getItem("deadlineGoals");
+        return savedDeadlineGoals ? JSON.parse(savedDeadlineGoals) : [];
+    });
+
     const [page, setPage] = useState("home");
 
     useEffect(() => {
@@ -56,6 +85,14 @@ export function App() {
     useEffect(() => {
         localStorage.setItem("trainings", JSON.stringify(trainings));
     }, [trainings]);
+
+    useEffect(() => {
+        localStorage.setItem("countGoals", JSON.stringify(countGoals));
+    }, [countGoals]);
+
+    useEffect(() => {
+        localStorage.setItem("deadlineGoals", JSON.stringify(deadlineGoals));
+    }, [deadlineGoals]);
 
     function addSport(name: string) {
         const newSport: Sport = {
@@ -134,6 +171,46 @@ export function App() {
     function deleteTrainings(trainingId: number) {
         setTrainings(trainings.filter(training => training.id !== trainingId));
         alert("Az edzés sikeresen törölve lett!");
+    }
+
+    function addCountGoal(workoutId: number, title: string, targetCount: number, weeklyCount: number, remark?: string) {
+        const newCountGoal: CountGoal = {
+            id: Math.max(0, ...countGoals.map(countGoal => countGoal.id)) + 1,
+            workoutId: workoutId,
+            title: title,
+            remark: remark,
+            timeOfCreation: new Date().toISOString(),
+            targetCount: targetCount,
+            weeklyCount: weeklyCount,
+        }
+
+        if (countGoals.some(countGoal => countGoal.id === newCountGoal.id)) {
+            alert("Ez a cél már létezik!");
+            return;
+        }
+
+        setCountGoals([...countGoals, newCountGoal]);
+        alert("Az új cél hozzáadása a rendszerhez sikeresen megtörtént");
+    }
+
+    function addDeadlineGoal(workoutId: number, title: string, targetCount: number, deadline: string, remark?: string) {
+        const newDeadlineGoal: DeadlineGoal = {
+            id: Math.max(0, ...countGoals.map(countGoal => countGoal.id)) + 1,
+            workoutId: workoutId,
+            title: title,
+            remark: remark,
+            timeOfCreation: new Date().toISOString(),
+            targetCount: targetCount,
+            deadline: deadline
+        }
+
+        if (deadlineGoals.some(deadlineGoal => deadlineGoal.id === newDeadlineGoal.id)) {
+            alert("Ez a cél már létezik");
+            return;
+        }
+
+        setDeadlineGoals([...deadlineGoals, newDeadlineGoal]);
+        alert("Az új cél hozzáadása a rendszerhez sikeresen megtörtént");
     }
 
     return (
@@ -219,6 +296,22 @@ export function App() {
                     workouts={workouts}
                     sports={sports}
                 />
+            )}
+
+            {page === "goals" && (
+                <div>
+                    <GoalsPanel
+                        sports={sports}
+                        workouts={workouts}
+                        onAddCountGoal={addCountGoal}
+                        onAddDeadlineGoal={addDeadlineGoal}
+                    />
+                    
+                    <button
+                        onClick={() => setPage("goalsList")}>
+                        Célok megtekintése
+                    </button>
+                </div>
             )}
         </>
     )

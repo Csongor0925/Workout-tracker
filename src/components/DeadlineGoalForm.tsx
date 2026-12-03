@@ -1,0 +1,105 @@
+import { useState } from "react";
+import type { Sport } from "../App";
+import type { Workout } from "../App";
+import { SportAndWorkoutSelector } from "./SportAndWorkoutSelector";
+
+export type DeadlineGoalFormProps = {
+    sports: Sport[];
+    workouts: Workout[];
+    onAddDeadlineGoal: (workoutId: number, title: string, targetCount: number, deadline: string, remark?: string) => void;
+}
+
+export function DeadlineGoalForm({ sports, workouts, onAddDeadlineGoal }: DeadlineGoalFormProps) {
+    const [selectedWorkoutId, setSelectedWorkoutId] = useState<number | null>(null);
+    const [selectedSportId, setSelectedSportId] = useState<number | null>(null);
+    const [title, setTitle] = useState("");
+    const [targetCount, setTargetCount] = useState("");
+    const [deadline, setDeadline] = useState("");
+    const [remark, setRemark] = useState("");
+
+    function getCurrentDateTime() {
+        const now = new Date();
+        const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+        return localDate.toISOString().slice(0, 16);
+    }
+
+    function handleAddDeadlineGoal() {
+        const cleanTitle = title.trim();
+        const cleanTargetCount = targetCount.trim();
+        const cleanDeadline = deadline.trim();
+        const cleanRemark = remark.trim();
+
+        if (selectedSportId === null || selectedWorkoutId === null || new Date(deadline) < new Date(getCurrentDateTime())) {
+            return;
+        }
+
+        onAddDeadlineGoal(selectedWorkoutId, cleanTitle, Number(cleanTargetCount), cleanDeadline, cleanRemark);
+        setTitle("");
+        setTargetCount("");
+        setDeadline("");
+        setRemark("");
+        setSelectedWorkoutId(null);
+    }
+
+
+    return (
+        <div className="deadlineGoalForm">
+            
+            <label>
+                A cél neve
+                <input
+                    type="text"
+                    placeholder="A cél neve..."
+                    value={title}
+                    onChange={(event) => setTitle(event.target.value)}
+                />
+            </label>
+
+            <label>
+                Elérendő edzésmennyiség száma
+                <input
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="Összes edzés száma..."
+                    value={targetCount}
+                    onChange={(event) => setTargetCount(event.target.value)}
+                />
+            </label>
+
+            <label>
+                A cél elérésének a határideje (a napja)
+                <input
+                    type="date"
+                    value={deadline}
+                    onChange={(event) => setDeadline(event.target.value)}
+                />
+            </label>
+
+            <SportAndWorkoutSelector
+                sports={sports}
+                workouts={workouts}
+                selectedSportId={selectedSportId}
+                selectedWorkoutId={selectedWorkoutId}
+                onSportChange={setSelectedSportId}
+                onWorkoutChange={setSelectedWorkoutId}
+            />
+
+            <label>
+                A cél leírása (opcionális)
+                <textarea
+                    placeholder="Az edzés leírása..."
+                    value={remark}
+                    onChange={(event) => setRemark(event.target.value)}
+                />
+            </label>
+
+            <button
+                disabled={title.trim().length === 0 || targetCount.trim().length === 0 || deadline.trim().length === 0 || Number(targetCount) <= 0 || selectedSportId === null || selectedWorkoutId === null || new Date(deadline) < new Date(getCurrentDateTime())}
+                onClick={handleAddDeadlineGoal}>
+                Az új cél hozzáadása a célokhoz
+            </button>
+
+        </div>
+    )
+}

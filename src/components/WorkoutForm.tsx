@@ -3,7 +3,7 @@ import type { Sport } from "../App";
 
 export type WorkoutFormProps = {
     sports: Sport[];
-    onAddWorkout: (id: number, name: string) => void;
+    onAddWorkout: (sportId: number, name: string) => void;
 }
 
 export function WorkoutForm({ sports, onAddWorkout }: WorkoutFormProps) {
@@ -22,23 +22,32 @@ export function WorkoutForm({ sports, onAddWorkout }: WorkoutFormProps) {
 
     return (
         <div className="workoutForms">
-            <input
-                type="text"
-                placeholder="Edzés neve"
-                value={name}
-                onChange={(event) => setName(event.currentTarget.value)}>
-            </input>
-            <select
-                value={selectedSportId ?? ""}
-                onChange={(event) => setSelectedSportId(
-                    event.currentTarget.value === "" ? null : Number(event.currentTarget.value))}>
-                <option value="">Válasszon sportágot</option>
-                {sports.map((sport) => (
-                    <option key={sport.id} value={sport.id}>
-                        {sport.name}
-                    </option>
-                ))}
-            </select>
+            
+            <label>
+                Az edzéssablon neve
+                <input
+                    type="text"
+                    placeholder="Edzés neve"
+                    value={name}
+                    onChange={(event) => setName(event.currentTarget.value)}
+                />
+            </label>
+
+            <label>
+                Sportág kiválasztása az edzéssablonhoz
+                <select
+                    value={selectedSportId ?? ""}
+                    onChange={(event) => setSelectedSportId(
+                        event.currentTarget.value === "" ? null : Number(event.currentTarget.value))}>
+                    <option value="">Válasszon sportágot</option>
+                    {sports.map((sport) => (
+                        <option key={sport.id} value={sport.id}>
+                            {sport.name}
+                        </option>
+                    ))}
+                </select>
+            </label>
+
             <button
                 disabled={selectedSportId === null || name.trim().length === 0}
                 onClick={handleAddWorkout}>
