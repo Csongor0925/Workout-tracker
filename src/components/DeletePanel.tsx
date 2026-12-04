@@ -2,17 +2,24 @@ import { useState } from "react";
 import type { Sport } from "../App";
 import type { Workout } from "../App";
 import type { Training } from "../App";
+import type { CountGoal } from "../App";
+import type { DeadlineGoal } from "../App";
 
 export type DeletePanelProps = {
     sports: Sport[];
     workouts: Workout[];
     trainings: Training[];
+    countGoals: CountGoal[];
+    deadlineGoals: DeadlineGoal[];
+
     onDeleteSport: (id: number) => void;
     onDeleteWorkout: (id: number) => void;
     onDeleteTraining: (id: number) => void;
+    onDeleteCountGoal: (id: number) => void;
+    onDeleteDeadlineGoal: (id: number) => void;
 }
 
-export function DeletePanel({ sports, workouts, trainings, onDeleteSport, onDeleteWorkout, onDeleteTraining }: DeletePanelProps) {
+export function DeletePanel({ sports, workouts, trainings, countGoals, deadlineGoals, onDeleteSport, onDeleteWorkout, onDeleteTraining, onDeleteCountGoal, onDeleteDeadlineGoal }: DeletePanelProps) {
     const [selectedType, setSelectedType] = useState("sport");
     const [selectedId, setSelectedId] = useState<number | null>(null);
 
@@ -25,12 +32,26 @@ export function DeletePanel({ sports, workouts, trainings, onDeleteSport, onDele
             return;
         }
 
-        if (selectedType === "sport") {
-            onDeleteSport(selectedId);
-        } else if (selectedType === "workout") {
-            onDeleteWorkout(selectedId);
-        } else if (selectedType === "training") {
-            onDeleteTraining(selectedId);
+        switch (selectedType) {
+            case "sport":
+                onDeleteSport(selectedId);
+                break;
+
+            case "workout":
+                onDeleteWorkout(selectedId);
+                break;
+
+            case "training":
+                onDeleteTraining(selectedId);
+                break;
+
+            case "countGoal":
+                onDeleteCountGoal(selectedId);
+                break;
+
+            case "deadlineGoal":
+                onDeleteDeadlineGoal(selectedId);
+                break;
         }
 
         setSelectedId(null);
@@ -39,48 +60,78 @@ export function DeletePanel({ sports, workouts, trainings, onDeleteSport, onDele
     return (
         <div className="deletePanel">
             <h2>Válaszd ki, hogy mit szeretnél törölni</h2>
+
             <label>
+                Sportág törlése
                 <input
                     type="radio"
                     name="deletedType"
                     value="sport"
                     checked={selectedType === "sport"}
-                    onChange={() => {
-                        setSelectedType("sport");
+                    onChange={(event) => {
+                        setSelectedType(event.target.value);
                         setSelectedId(null);
                     }} />
-                Sportág
             </label>
+
             <label>
+                Edzéssablon törlése
                 <input
                     type="radio"
                     name="deletedType"
                     value="workout"
                     checked={selectedType === "workout"}
-                    onChange={() => {
-                        setSelectedType("workout");
+                    onChange={(event) => {
+                        setSelectedType(event.target.value);
                         setSelectedId(null);
                     }} />
-                Workout sablon
             </label>
+
             <label>
+                Edzés törlése
                 <input
                     type="radio"
                     name="deletedType"
                     value="training"
                     checked={selectedType === "training"}
-                    onChange={() => {
-                        setSelectedType("training");
+                    onChange={(event) => {
+                        setSelectedType(event.target.value);
                         setSelectedId(null);
                     }} />
-                Edzés
             </label>
+
+            <label>
+                Gyakoriság alapú cél törlése
+                <input
+                    type="radio"
+                    name="deletedType"
+                    value="countGoal"
+                    checked={selectedType === "countGoal"}
+                    onChange={(event) => {
+                        setSelectedType(event.target.value);
+                        setSelectedId(null);
+                    }}
+                />
+            </label>
+
+            <label>
+                Határidő alapú cél törlése
+                <input
+                    type="radio"
+                    name="deletedType"
+                    value="deadlineGoal"
+                    checked={selectedType === "deadlineGoal"}
+                    onChange={(event) => {
+                        setSelectedType(event.target.value);
+                        setSelectedId(null);
+                    }}
+                />
+            </label>
+
             <select
                 value={selectedId ?? ""}
                 onChange={(event) => {
-                    setSelectedId(
-                        event.target.value === "" ? null : Number(event.target.value)
-                    );
+                    setSelectedId(event.target.value === "" ? null : Number(event.target.value));
                 }}
             >
                 <option value="">Válassz egy elemet!</option>
@@ -108,11 +159,29 @@ export function DeletePanel({ sports, workouts, trainings, onDeleteSport, onDele
                         </option>
                     ))
                 }
+
+                {selectedType === "countGoal" &&
+                    countGoals.map(goal => (
+                        <option key={goal.id} value={goal.id}>
+                            {goal.title}
+                        </option>
+                    ))
+                }
+
+                {selectedType === "deadlineGoal" &&
+                    deadlineGoals.map(goal => (
+                        <option key={goal.id} value={goal.id}>
+                            {goal.title}
+                        </option>
+                    ))
+                }
+
             </select>
-            <button 
+
+            <button
                 disabled={selectedId === null}
                 onClick={handleDelete}>
-                Törlés  
+                Törlés
             </button>
         </div>
     )

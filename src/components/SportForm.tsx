@@ -20,13 +20,17 @@ export function SportForm({ onAddSport }: SportFormProps) {
 
     return (
         <div className="sportForms">
-            <input
-                type="text"
-                placeholder="Sportág neve"
-                value={name}
-                onChange={(event) => setName(event.currentTarget.value)}>
-            </input>
-            <button 
+            <label>
+                A hozzáadandó sport neve
+                <input
+                    type="text"
+                    placeholder="Sportág neve"
+                    value={name}
+                    onChange={(event) => setName(event.currentTarget.value)}
+                />
+            </label>
+            
+            <button
                 disabled={name.trim().length === 0}
                 onClick={handleAddSport}>
                 Sportág hozzáadása

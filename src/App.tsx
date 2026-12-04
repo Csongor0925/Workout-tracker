@@ -144,6 +144,36 @@ export function App() {
         alert("Az edzés hozzáadása a rendszerhez sikeresen megtörtént!");
     }
 
+    function addCountGoal(workoutId: number, title: string, targetCount: number, weeklyCount: number, remark?: string) {
+        const newCountGoal: CountGoal = {
+            id: Math.max(0, ...countGoals.map(countGoal => countGoal.id)) + 1,
+            workoutId: workoutId,
+            title: title,
+            remark: remark,
+            timeOfCreation: new Date().toISOString(),
+            targetCount: targetCount,
+            weeklyCount: weeklyCount,
+        }
+
+        setCountGoals([...countGoals, newCountGoal]);
+        alert("Az új cél hozzáadása a rendszerhez sikeresen megtörtént");
+    }
+
+    function addDeadlineGoal(workoutId: number, title: string, targetCount: number, deadline: string, remark?: string) {
+        const newDeadlineGoal: DeadlineGoal = {
+            id: Math.max(0, ...deadlineGoals.map(deadlineGoal => deadlineGoal.id)) + 1,
+            workoutId: workoutId,
+            title: title,
+            remark: remark,
+            timeOfCreation: new Date().toISOString(),
+            targetCount: targetCount,
+            deadline: deadline
+        }
+
+        setDeadlineGoals([...deadlineGoals, newDeadlineGoal]);
+        alert("Az új cél hozzáadása a rendszerhez sikeresen megtörtént");
+    }
+
     function deleteSports(sportId: number) {
         const hasWorkouts = workouts.some(workout => workout.sportId === sportId);
 
@@ -158,9 +188,11 @@ export function App() {
 
     function deleteWorkouts(workoutId: number) {
         const hasTrainigs = trainings.some(training => training.workoutId === workoutId);
+        const hasCoutGoals = countGoals.some(countGoal => countGoal.workoutId === workoutId);
+        const hasDeadlineGoal = deadlineGoals.some(deadlineGoal => deadlineGoal.workoutId === workoutId);
 
-        if (hasTrainigs) {
-            alert("Nem lehet törölni az edzéssablont, mert tartozik hozzá edzés!");
+        if (hasTrainigs || hasCoutGoals || hasDeadlineGoal) {
+            alert("Nem lehet törölni az edzéssablont, mert vagy edzés, vagy cél tartozik hozzá!");
             return;
         }
 
@@ -173,45 +205,16 @@ export function App() {
         alert("Az edzés sikeresen törölve lett!");
     }
 
-    function addCountGoal(workoutId: number, title: string, targetCount: number, weeklyCount: number, remark?: string) {
-        const newCountGoal: CountGoal = {
-            id: Math.max(0, ...countGoals.map(countGoal => countGoal.id)) + 1,
-            workoutId: workoutId,
-            title: title,
-            remark: remark,
-            timeOfCreation: new Date().toISOString(),
-            targetCount: targetCount,
-            weeklyCount: weeklyCount,
-        }
-
-        if (countGoals.some(countGoal => countGoal.id === newCountGoal.id)) {
-            alert("Ez a cél már létezik!");
-            return;
-        }
-
-        setCountGoals([...countGoals, newCountGoal]);
-        alert("Az új cél hozzáadása a rendszerhez sikeresen megtörtént");
+    function deleteCountGoals(countGoalId: number) {
+        setCountGoals(countGoals.filter(countGoal => countGoal.id !== countGoalId));
+        alert("A cél törlése sikeresen megtörtént")
     }
 
-    function addDeadlineGoal(workoutId: number, title: string, targetCount: number, deadline: string, remark?: string) {
-        const newDeadlineGoal: DeadlineGoal = {
-            id: Math.max(0, ...countGoals.map(countGoal => countGoal.id)) + 1,
-            workoutId: workoutId,
-            title: title,
-            remark: remark,
-            timeOfCreation: new Date().toISOString(),
-            targetCount: targetCount,
-            deadline: deadline
-        }
-
-        if (deadlineGoals.some(deadlineGoal => deadlineGoal.id === newDeadlineGoal.id)) {
-            alert("Ez a cél már létezik");
-            return;
-        }
-
-        setDeadlineGoals([...deadlineGoals, newDeadlineGoal]);
-        alert("Az új cél hozzáadása a rendszerhez sikeresen megtörtént");
+    function deleteDeadlineGoals(deadlineGoalId: number) {
+        setDeadlineGoals(deadlineGoals.filter(deadlineGoal => deadlineGoal.id !== deadlineGoalId));
+        alert("A cél törlése sikeresen megtörtént")
     }
+
 
     return (
         <>
@@ -284,9 +287,13 @@ export function App() {
                     sports={sports}
                     workouts={workouts}
                     trainings={trainings}
+                    countGoals={countGoals}
+                    deadlineGoals={deadlineGoals}
                     onDeleteSport={deleteSports}
                     onDeleteWorkout={deleteWorkouts}
                     onDeleteTraining={deleteTrainings}
+                    onDeleteCountGoal={deleteCountGoals}
+                    onDeleteDeadlineGoal={deleteDeadlineGoals}
                 />
             )}
 
@@ -306,7 +313,7 @@ export function App() {
                         onAddCountGoal={addCountGoal}
                         onAddDeadlineGoal={addDeadlineGoal}
                     />
-                    
+
                     <button
                         onClick={() => setPage("goalsList")}>
                         Célok megtekintése

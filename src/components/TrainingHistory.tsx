@@ -11,21 +11,24 @@ export type TrainingHistoryProps = {
 }
 
 export function TrainingHistory({ trainings, workouts, sports }: TrainingHistoryProps) {
-    const [selectedCategory, setSelectedCategory] = useState("all");
+    const [selectedCategory, setSelectedCategory] = useState("");
     const [selectedDate, setSelectedDate] = useState("");
     const [selectedId, setSelectedId] = useState<number | null>(null);
     const [searchText, setSearchText] = useState("");
     const [filteredTrainings, setFilteredTrainings] = useState<Training[]>(trainings);
+    const [hasSearched, setHasSearched] = useState(false);
 
     function filterTrainings() {
         const result = trainings.filter(training => {
             if (!training.title.toLowerCase().includes(searchText.toLowerCase())) {
                 return false;
             }
+            
             if (selectedDate !== "" &&
                 training.date.slice(0, 10) !== selectedDate) {
                 return false;
             }
+
             if (selectedCategory === "all") {
                 return true;
             }
@@ -50,41 +53,53 @@ export function TrainingHistory({ trainings, workouts, sports }: TrainingHistory
         });
 
         setFilteredTrainings(result);
+        setHasSearched(true);
     }
 
     function resetFilters() {
-        setSelectedCategory("all");
+        setSelectedCategory("");
         setSelectedId(null);
         setSelectedDate("");
         setSearchText("");
         setFilteredTrainings(trainings);
+        setHasSearched(false);
     }
 
     return (
         <div className="trainingHistory">
+
             <h2>Edzéselőzmények megtekintése</h2>
+
             <fieldset>
                 <legend>Szűrési lehetőségek</legend>
-                <label>Szűrés kategóriák alapján</label>
 
-                <select
-                    value={selectedCategory}
-                    onChange={(event) => {
-                        setSelectedCategory(event.currentTarget.value);
-                        setSelectedId(null);
-                    }}>
-                    <option value="all">Összes edzés</option>
-                    <option value="sport">Sportág szerint</option>
-                    <option value="workout">Edzéssablon szerint</option>
-                </select>
+                <label>
+                    Szűrés kategóriák alapján
+                    <select
+                        value={selectedCategory}
+                        onChange={(event) => {
+                            setSelectedCategory(event.currentTarget.value);
+                            setSelectedId(null);
+                            setHasSearched(false);
+                            setFilteredTrainings(trainings);
+                        }}>
+                        <option value="">Válassz egy elemet</option>
+                        <option value="all">Összes edzés</option>
+                        <option value="sport">Sportág szerint</option>
+                        <option value="workout">Edzéssablon szerint</option>
+                    </select>
+                </label>
 
-                {selectedCategory !== "all" && (
-                    <>
-                        <label>Szűrési érték kiválasztása</label>
+                {selectedCategory !== "" && selectedCategory !== "all" && (
+                    <label>
+                        Szűrési érték kiválasztása
                         <select
                             value={selectedId ?? ""}
-                            onChange={(event) => setSelectedId(Number(event.currentTarget.value) || null)}>
+                            onChange={(event) => setSelectedId(Number(event.currentTarget.value) || null)}
+                        >
+
                             <option value="">Válassz egy elemet</option>
+
                             {selectedCategory === "sport" &&
                                 sports.map(sport => (
                                     <option key={sport.id} value={sport.id}>
@@ -101,23 +116,27 @@ export function TrainingHistory({ trainings, workouts, sports }: TrainingHistory
                                 ))
                             }
                         </select>
-                    </>
+                    </label>
                 )}
 
-                <label>Szűrés dátum szerint</label>
-                <input
-                    type="date"
-                    value={selectedDate}
-                    onChange={(event) => setSelectedDate(event.currentTarget.value)}
-                />
+                <label>
+                    Szűrés dátum szerint
+                    <input
+                        type="date"
+                        value={selectedDate}
+                        onChange={(event) => setSelectedDate(event.currentTarget.value)}
+                    />
+                </label>
 
-                <label>Szűrés cím alapján</label>
-                <input
-                    type="text"
-                    placeholder="Keresés..."
-                    value={searchText}
-                    onChange={(event) => setSearchText(event.currentTarget.value)}
-                />
+                <label>
+                    Szűrés cím alapján
+                    <input
+                        type="text"
+                        placeholder="Keresés..."
+                        value={searchText}
+                        onChange={(event) => setSearchText(event.currentTarget.value)}
+                    />
+                </label>
 
                 <button
                     disabled={selectedCategory !== "all" && selectedId === null}
@@ -131,11 +150,17 @@ export function TrainingHistory({ trainings, workouts, sports }: TrainingHistory
                 </button>
             </fieldset>
 
-            <TrainingResults
-                trainings={filteredTrainings}
-                workouts={workouts}
-                sports={sports}
-            />
+            {selectedCategory === "" && (
+                <p>Válassz egy szűrési lehetőséget</p>
+            )}
+
+            {selectedCategory !== "" && (selectedCategory === "all" || hasSearched) && (
+                <TrainingResults
+                    trainings={selectedCategory === "all" ? trainings : filteredTrainings}
+                    workouts={workouts}
+                    sports={sports}
+                />
+            )}
         </div>
     )
 }

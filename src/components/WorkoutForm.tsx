@@ -24,7 +24,7 @@ export function WorkoutForm({ sports, onAddWorkout }: WorkoutFormProps) {
         <div className="workoutForms">
             
             <label>
-                Az edzéssablon neve
+                Az új edzéssablon neve
                 <input
                     type="text"
                     placeholder="Edzés neve"
@@ -51,7 +51,7 @@ export function WorkoutForm({ sports, onAddWorkout }: WorkoutFormProps) {
             <button
                 disabled={selectedSportId === null || name.trim().length === 0}
                 onClick={handleAddWorkout}>
-                Edzés hozzáadása
+                Edzéssablon hozzáadása
             </button>
         </div>
     )

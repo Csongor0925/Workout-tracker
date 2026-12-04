@@ -28,7 +28,7 @@ export function TrainingForm({ sports, workouts, onAddTraining }: TrainingFormPr
         const cleanTitle = title.trim();
         const cleanDescription = description.trim();
 
-        if (selectedWorkoutId === null || new Date(date) < new Date(getCurrentDateTime())) {
+        if (selectedWorkoutId === null || date < getCurrentDateTime()) {
             alert("Múltbeli időpontot nem lehet megadni az edzés kezdetének!");
             return;
         }
@@ -43,6 +43,7 @@ export function TrainingForm({ sports, workouts, onAddTraining }: TrainingFormPr
 
     return (
         <div className="trainingForms">
+            
             <label>
                 Az edzés ideje
                 <input
@@ -94,7 +95,7 @@ export function TrainingForm({ sports, workouts, onAddTraining }: TrainingFormPr
             </label>
 
             <button
-                disabled={date.trim().length === 0 || title.trim().length === 0 || duration.trim().length === 0 || selectedSportId === null || selectedWorkoutId === null || new Date(date) < new Date(getCurrentDateTime())}
+                disabled={date.trim().length === 0 || title.trim().length === 0 || duration.trim().length === 0 || selectedSportId === null || selectedWorkoutId === null || date < getCurrentDateTime()}
                 onClick={handleAddTraining}>
                 Edzés hozzáadása
             </button>

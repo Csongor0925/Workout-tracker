@@ -33,13 +33,14 @@ export function CountGoalForm({ sports, workouts, onAddCountGoal }: CountGoalFor
         setTargetCount("");
         setWeeklyCount("");
         setRemark("");
+        setSelectedSportId(null);
         setSelectedWorkoutId(null);
     }
 
 
     return (
         <div className="countGoalForm">
-            
+
             <label>
                 A cél neve
                 <input

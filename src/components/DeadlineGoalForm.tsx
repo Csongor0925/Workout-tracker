@@ -17,10 +17,10 @@ export function DeadlineGoalForm({ sports, workouts, onAddDeadlineGoal }: Deadli
     const [deadline, setDeadline] = useState("");
     const [remark, setRemark] = useState("");
 
-    function getCurrentDateTime() {
+    function getCurrentDate() {
         const now = new Date();
         const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
-        return localDate.toISOString().slice(0, 16);
+        return localDate.toISOString().slice(0, 10);
     }
 
     function handleAddDeadlineGoal() {
@@ -29,7 +29,7 @@ export function DeadlineGoalForm({ sports, workouts, onAddDeadlineGoal }: Deadli
         const cleanDeadline = deadline.trim();
         const cleanRemark = remark.trim();
 
-        if (selectedSportId === null || selectedWorkoutId === null || new Date(deadline) < new Date(getCurrentDateTime())) {
+        if (selectedSportId === null || selectedWorkoutId === null || deadline < getCurrentDate()) {
             return;
         }
 
@@ -38,13 +38,14 @@ export function DeadlineGoalForm({ sports, workouts, onAddDeadlineGoal }: Deadli
         setTargetCount("");
         setDeadline("");
         setRemark("");
+        setSelectedSportId(null);
         setSelectedWorkoutId(null);
     }
 
 
     return (
         <div className="deadlineGoalForm">
-            
+
             <label>
                 A cél neve
                 <input
@@ -95,7 +96,7 @@ export function DeadlineGoalForm({ sports, workouts, onAddDeadlineGoal }: Deadli
             </label>
 
             <button
-                disabled={title.trim().length === 0 || targetCount.trim().length === 0 || deadline.trim().length === 0 || Number(targetCount) <= 0 || selectedSportId === null || selectedWorkoutId === null || new Date(deadline) < new Date(getCurrentDateTime())}
+                disabled={title.trim().length === 0 || targetCount.trim().length === 0 || deadline.trim().length === 0 || Number(targetCount) <= 0 || selectedSportId === null || selectedWorkoutId === null || deadline < getCurrentDate()}
                 onClick={handleAddDeadlineGoal}>
                 Az új cél hozzáadása a célokhoz
             </button>
