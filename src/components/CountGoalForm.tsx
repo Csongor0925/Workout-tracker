@@ -94,7 +94,7 @@ export function CountGoalForm({ sports, workouts, onAddCountGoal }: CountGoalFor
             </label>
 
             <button
-                disabled={title.trim().length === 0 || targetCount.trim().length === 0 || weeklyCount.trim().length === 0 || Number(targetCount) <=0 || Number(weeklyCount) <= 0 || selectedSportId === null || selectedWorkoutId === null}
+                disabled={title.trim().length === 0 || targetCount.trim().length === 0 || weeklyCount.trim().length === 0 || !Number.isInteger(Number(targetCount)) || Number(targetCount) <=0 || Number(weeklyCount) <= 0 || selectedSportId === null || selectedWorkoutId === null}
                 onClick={handleAddCountGoal}>
                 Az új cél hozzáadása a célokhoz
             </button>

@@ -21,9 +21,8 @@ export function SportAndWorkoutSelector({ sports, workouts, selectedSportId, sel
                 Sportág választása
                 <select
                     value={selectedSportId ?? ""}
-                    onChange={(event) => {
-                        onSportChange(
-                            event.currentTarget.value === "" ? null : Number(event.currentTarget.value));
+                    onChange={(event) => { onSportChange(
+                        event.target.value === "" ? null : Number(event.target.value));
                         onWorkoutChange(null);
                     }}
                 >
@@ -42,8 +41,9 @@ export function SportAndWorkoutSelector({ sports, workouts, selectedSportId, sel
                 <select
                     value={selectedWorkoutId ?? ""}
                     onChange={(event) => onWorkoutChange(
-                        event.currentTarget.value === "" ? null : Number(event.currentTarget.value)
-                    )}>
+                        event.target.value === "" ? null : Number(event.target.value)
+                    )}
+                >
                     <option value="">Válassz edzéssablont!</option>
 
                     {filteredWorkouts.map((workout) => (

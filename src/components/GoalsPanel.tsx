@@ -12,7 +12,7 @@ export type GoalsPanelProps = {
 }
 
 export function GoalsPanel({ sports, workouts, onAddCountGoal, onAddDeadlineGoal }: GoalsPanelProps) {
-    const [selectedGoalType, setSelectedGoalType] = useState("");
+    const [selectedGoalType, setSelectedGoalType] = useState("count");
 
     return (
         <div className="goalsPanel">

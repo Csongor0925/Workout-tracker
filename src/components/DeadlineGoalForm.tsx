@@ -96,7 +96,7 @@ export function DeadlineGoalForm({ sports, workouts, onAddDeadlineGoal }: Deadli
             </label>
 
             <button
-                disabled={title.trim().length === 0 || targetCount.trim().length === 0 || deadline.trim().length === 0 || Number(targetCount) <= 0 || selectedSportId === null || selectedWorkoutId === null || deadline < getCurrentDate()}
+                disabled={title.trim().length === 0 || targetCount.trim().length === 0 || deadline.trim().length === 0 || !Number.isInteger(Number(targetCount)) || Number(targetCount) <= 0 || selectedSportId === null || selectedWorkoutId === null || deadline < getCurrentDate()}
                 onClick={handleAddDeadlineGoal}>
                 Az új cél hozzáadása a célokhoz
             </button>

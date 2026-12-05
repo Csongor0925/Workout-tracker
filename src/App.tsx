@@ -25,6 +25,8 @@ export type Training = {
     duration: number;
     workoutId: number;
     title: string;
+    goalId: number;
+    goalType: string;
     description?: string;
 }
 
@@ -33,6 +35,8 @@ export type Goal = {
     workoutId: number;
     title: string;
     remark?: string;
+    progress: number;
+    status: string;
     timeOfCreation: string;
 }
 
@@ -125,19 +129,63 @@ export function App() {
         alert("Az edzéssablon hozzáadása a rendszerhez sikeresen megtörtént!");
     }
 
-    function addTraining(date: string, duration: number, workoutId: number, title: string, description?: string) {
+    function addTraining(date: string, duration: number, workoutId: number, title: string, goalId: number, goalType: string, description?: string) {
         const newTraining: Training = {
             id: Math.max(0, ...trainings.map(training => training.id)) + 1,
             date: date,
             duration: duration,
             workoutId: workoutId,
             title: title,
+            goalId: goalId,
+            goalType: goalType,
             description: description
         }
 
         if (trainings.some(training => training.date === newTraining.date && training.workoutId === workoutId)) {
             alert("Már létezik egy edzés a megadott időpontban és a megadott sablonnal!");
             return;
+        }
+
+        if (goalType === "count") {
+            const goal = countGoals.find(countGoal => countGoal.id === goalId);
+
+            if (goal === undefined) {
+                return;
+            }
+
+            if (goal.progress >= goal.targetCount || goal.status === "teljesitett") {
+                alert("Gratulálok, ez a cél már sikeresen teljesitve van");
+                return;
+            }
+
+            setCountGoals(countGoals.map(countGoal => countGoal.id === goalId ?
+                {
+                    ...countGoal, progress: countGoal.progress + 1,
+                    status: countGoal.progress + 1 >= countGoal.targetCount ? "teljesitett" : "folyamatban"
+                }
+                : countGoal
+            ));
+        }
+
+        else if (goalType === "deadline") {
+            const goal = deadlineGoals.find(deadlineGoal => deadlineGoal.id === goalId);
+
+            if (goal === undefined) {
+                return;
+            }
+
+            if (goal.progress >= goal.targetCount || goal.status === "teljesitett") {
+                alert("Gratulálok, ez a cél már sikeresen teljesitve van");
+                return;
+            }
+
+            setDeadlineGoals(deadlineGoals.map(deadlineGoal => deadlineGoal.id === goalId ?
+                {
+                    ...deadlineGoal, progress: deadlineGoal.progress + 1,
+                    status: deadlineGoal.progress + 1 >= deadlineGoal.targetCount ? "teljesitett" : "folyamatban"
+                }
+                : deadlineGoal
+            ));
         }
 
         setTrainings([...trainings, newTraining]);
@@ -150,6 +198,8 @@ export function App() {
             workoutId: workoutId,
             title: title,
             remark: remark,
+            progress: 0,
+            status: "folyamatban",
             timeOfCreation: new Date().toISOString(),
             targetCount: targetCount,
             weeklyCount: weeklyCount,
@@ -164,6 +214,8 @@ export function App() {
             id: Math.max(0, ...deadlineGoals.map(deadlineGoal => deadlineGoal.id)) + 1,
             workoutId: workoutId,
             title: title,
+            progress: 0,
+            status: "folyamatban",
             remark: remark,
             timeOfCreation: new Date().toISOString(),
             targetCount: targetCount,
@@ -201,16 +253,59 @@ export function App() {
     }
 
     function deleteTrainings(trainingId: number) {
+        const deletedTraining = trainings.find(training => training.id === trainingId);
+
+        if (deletedTraining === undefined) {
+            return;
+        }
+
+        if (deletedTraining.goalType === "count") {
+            setCountGoals(countGoals.map(countGoal => countGoal.id === deletedTraining.goalId ?
+                {
+                    ...countGoal, progress: countGoal.progress - 1,
+                    status: "folymatban"
+
+                }
+                : countGoal
+            ))
+        }
+
+        if (deletedTraining.goalType === "deadline") {
+            setDeadlineGoals(deadlineGoals.map(deadlineGoal => deadlineGoal.id === deletedTraining.goalId ?
+                {
+                    ...deadlineGoal, progress: deadlineGoal.progress - 1,
+                    status: "folyamatban"
+                }
+                : deadlineGoal
+            ))
+        }
+
         setTrainings(trainings.filter(training => training.id !== trainingId));
         alert("Az edzés sikeresen törölve lett!");
     }
 
     function deleteCountGoals(countGoalId: number) {
+        const hasTraining = trainings.some(training =>
+            training.goalId === countGoalId && training.goalType === "count");
+
+        if (hasTraining) {
+            alert("A célt nem lehet törölni, mert tartozik hozzá edzés");
+            return
+        }
+
         setCountGoals(countGoals.filter(countGoal => countGoal.id !== countGoalId));
         alert("A cél törlése sikeresen megtörtént")
     }
 
     function deleteDeadlineGoals(deadlineGoalId: number) {
+        const hasTraining = trainings.some(training =>
+            training.goalId === deadlineGoalId && training.goalType === "deadline");
+
+        if (hasTraining) {
+            alert("A célt nem lehet törölni, mert tartozik hozzá edzés");
+            return
+        }
+
         setDeadlineGoals(deadlineGoals.filter(deadlineGoal => deadlineGoal.id !== deadlineGoalId));
         alert("A cél törlése sikeresen megtörtént")
     }
@@ -268,6 +363,8 @@ export function App() {
                     <TrainingForm
                         sports={sports}
                         workouts={workouts}
+                        countGoals={countGoals}
+                        deadlineGoals={deadlineGoals}
                         onAddTraining={addTraining} />
 
                     <button

@@ -22,7 +22,7 @@ export function WorkoutForm({ sports, onAddWorkout }: WorkoutFormProps) {
 
     return (
         <div className="workoutForms">
-            
+
             <label>
                 Az új edzéssablon neve
                 <input
@@ -38,8 +38,11 @@ export function WorkoutForm({ sports, onAddWorkout }: WorkoutFormProps) {
                 <select
                     value={selectedSportId ?? ""}
                     onChange={(event) => setSelectedSportId(
-                        event.currentTarget.value === "" ? null : Number(event.currentTarget.value))}>
+                        event.target.value === "" ? null : Number(event.target.value)
+                    )}
+                >
                     <option value="">Válasszon sportágot</option>
+                    
                     {sports.map((sport) => (
                         <option key={sport.id} value={sport.id}>
                             {sport.name}
