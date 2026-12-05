@@ -10,7 +10,7 @@ export type TrainingFormProps = {
     workouts: Workout[];
     countGoals: CountGoal[];
     deadlineGoals: DeadlineGoal[];
-    onAddTraining: (date: string, duration: number, workoutId: number, title: string, goalId: number, goalType: string, status: string, description?: string) => void;
+    onAddTraining: (date: string, duration: number, workoutId: number, title: string, goalId: number, goalType: string, description?: string) => void;
 }
 
 export function TrainingForm({ sports, workouts, countGoals, deadlineGoals, onAddTraining }: TrainingFormProps) {
@@ -18,8 +18,8 @@ export function TrainingForm({ sports, workouts, countGoals, deadlineGoals, onAd
     const [duration, setDuration] = useState("");
     const [description, setDescription] = useState("");
     const [title, setTitle] = useState("");
-    const [selectedWorkoutId, setSelectedWorkoutId] = useState<number | null>(null);
     const [selectedSportId, setSelectedSportId] = useState<number | null>(null);
+    const [selectedWorkoutId, setSelectedWorkoutId] = useState<number | null>(null);
     const [selectedGoalType, setSelectedGoalType] = useState("");
     const [selectedGoalId, setSelectedGoalId] = useState<number | null>(null);
 
@@ -155,7 +155,7 @@ export function TrainingForm({ sports, workouts, countGoals, deadlineGoals, onAd
             </label>
 
             <button
-                disabled={date.trim().length === 0 || title.trim().length === 0 || duration.trim().length === 0 || selectedSportId === null || selectedWorkoutId === null || selectedGoalType === "" || selectedGoalId === null || date < getCurrentDateTime()}
+                disabled={date.trim().length === 0 || title.trim().length === 0 || duration.trim().length === 0 || !Number.isInteger(Number(duration)) || Number(duration) <= 0 || selectedSportId === null || selectedWorkoutId === null || selectedGoalType === "" || selectedGoalId === null || date < getCurrentDateTime()}
                 onClick={handleAddTraining}>
                 Edzés hozzáadása
             </button>

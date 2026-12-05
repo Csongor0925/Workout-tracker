@@ -1,4 +1,6 @@
-import type { Training, Workout, Sport } from "../App";
+import type { Sport } from "../App";
+import type { Workout } from "../App";
+import type { Training } from "../App";
 
 export type TrainingResultsProps = {
     trainings: Training[];
@@ -24,12 +26,16 @@ export function TrainingResults({ trainings, workouts, sports }: TrainingResults
                     sport => sport.id === workout?.sportId
                 );
 
+                if ( workout === undefined || sport === undefined) {
+                    return;
+                }
+
                 return (
                     <div key={training.id}>
                         <h4> {index + 1}. találat</h4>
                         <p>Cím: {training.title}</p>
-                        <p>Sportág: {sport?.name}</p>
-                        <p>Edzéssablon: {workout?.name}</p>
+                        <p>Sportág: {sport.name}</p>
+                        <p>Edzéssablon: {workout.name}</p>
                         <p>Dátum: {training.date.replace("T", " ")}</p>
                         <p>Időtartam: {training.duration} perc</p>
                         <p>Leírás: {training.description || "Nincs leírás"}</p>

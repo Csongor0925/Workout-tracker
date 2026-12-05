@@ -7,6 +7,7 @@ import { TrainingForm } from './components/TrainingForm';
 import { DeletePanel } from './components/DeletePanel';
 import { TrainingHistory } from './components/TrainingHistory';
 import { GoalsPanel } from './components/GoalsPanel';
+import { GoalsList } from './components/GoalsList';
 
 export type Sport = {
     id: number;
@@ -153,7 +154,7 @@ export function App() {
                 return;
             }
 
-            if (goal.progress >= goal.targetCount || goal.status === "teljesitett") {
+            if (goal.progress >= goal.targetCount || goal.status === "finished") {
                 alert("Gratulálok, ez a cél már sikeresen teljesitve van");
                 return;
             }
@@ -161,7 +162,7 @@ export function App() {
             setCountGoals(countGoals.map(countGoal => countGoal.id === goalId ?
                 {
                     ...countGoal, progress: countGoal.progress + 1,
-                    status: countGoal.progress + 1 >= countGoal.targetCount ? "teljesitett" : "folyamatban"
+                    status: countGoal.progress + 1 >= countGoal.targetCount ? "finished" : "inProgress"
                 }
                 : countGoal
             ));
@@ -174,7 +175,12 @@ export function App() {
                 return;
             }
 
-            if (goal.progress >= goal.targetCount || goal.status === "teljesitett") {
+            if (date.slice(0, 10) > goal.deadline) {
+                alert("Az edzés időpontja nem lehet későbbi a cél határidejénél!");
+                return;
+            }
+
+            if (goal.progress >= goal.targetCount || goal.status === "finished") {
                 alert("Gratulálok, ez a cél már sikeresen teljesitve van");
                 return;
             }
@@ -182,7 +188,7 @@ export function App() {
             setDeadlineGoals(deadlineGoals.map(deadlineGoal => deadlineGoal.id === goalId ?
                 {
                     ...deadlineGoal, progress: deadlineGoal.progress + 1,
-                    status: deadlineGoal.progress + 1 >= deadlineGoal.targetCount ? "teljesitett" : "folyamatban"
+                    status: deadlineGoal.progress + 1 >= deadlineGoal.targetCount ? "finished" : "inProgress"
                 }
                 : deadlineGoal
             ));
@@ -199,7 +205,7 @@ export function App() {
             title: title,
             remark: remark,
             progress: 0,
-            status: "folyamatban",
+            status: "inProgress",
             timeOfCreation: new Date().toISOString(),
             targetCount: targetCount,
             weeklyCount: weeklyCount,
@@ -215,7 +221,7 @@ export function App() {
             workoutId: workoutId,
             title: title,
             progress: 0,
-            status: "folyamatban",
+            status: "inProgress",
             remark: remark,
             timeOfCreation: new Date().toISOString(),
             targetCount: targetCount,
@@ -263,7 +269,7 @@ export function App() {
             setCountGoals(countGoals.map(countGoal => countGoal.id === deletedTraining.goalId ?
                 {
                     ...countGoal, progress: countGoal.progress - 1,
-                    status: "folymatban"
+                    status: "inProgress"
 
                 }
                 : countGoal
@@ -274,7 +280,7 @@ export function App() {
             setDeadlineGoals(deadlineGoals.map(deadlineGoal => deadlineGoal.id === deletedTraining.goalId ?
                 {
                     ...deadlineGoal, progress: deadlineGoal.progress - 1,
-                    status: "folyamatban"
+                    status: "inProgress"
                 }
                 : deadlineGoal
             ))
@@ -416,6 +422,15 @@ export function App() {
                         Célok megtekintése
                     </button>
                 </div>
+            )}
+
+            {page === "goalsList" && (
+                <GoalsList
+                    sports={sports}
+                    workouts={workouts}
+                    countGoals={countGoals}
+                    deadlineGoals={deadlineGoals}
+                />
             )}
         </>
     )

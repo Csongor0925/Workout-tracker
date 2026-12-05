@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { GoalResult } from "./GoalResults";
 import type { Workout } from "../App";
 import type { Sport } from "../App";
 import type { CountGoal } from "../App";
@@ -11,16 +12,134 @@ export type GoalsListProps = {
     deadlineGoals: DeadlineGoal[];
 }
 
-export function GoalsList({ sports, workouts, countGoals, deadlineGoals}: GoalsListProps) {
+export function GoalsList({ sports, workouts, countGoals, deadlineGoals }: GoalsListProps) {
     const [selectedCategory, setSelectedCategory] = useState("");
-    const [selectedSportId, setSelectedSportId] = useState<number | null>(null);
-    const [selectedWorkoutId, setSelectedWorkoutId] = useState<number | null>(null);
-    
-    
+    const [selectedDate, setSelectedDate] = useState("");
+    const [selectedStatus, setSelectedStatus] = useState("");
+    const [searchText, setSearchText] = useState("");
+    const [hasSearched, setHasSearched] = useState(false);
+    const allGoals = [...countGoals, ...deadlineGoals];
+    const [filteredGoals, setFilteredGoals] = useState<(CountGoal | DeadlineGoal)[]>(allGoals);
+
+    function filterGoals() {
+        let results: (CountGoal | DeadlineGoal)[] = [];
+
+        if (selectedCategory === "all") {
+            results = allGoals;
+        }
+
+        else if (selectedCategory === "count") {
+            results = countGoals;
+        }
+
+        else if (selectedCategory === "deadline") {
+            results = deadlineGoals
+        }
+
+        if (selectedStatus !== "") {
+            results = results.filter(result => result.status === selectedStatus);
+        }
+
+        if (searchText !== "") {
+            results = results.filter(goal =>
+                goal.title.toLowerCase().includes(searchText.toLowerCase())
+            );
+        }
+
+        if (selectedDate !== "") {
+            results = results.filter(goal =>
+                goal.timeOfCreation.slice(0, 10) === selectedDate
+            );
+        }
+
+        setFilteredGoals(results);
+        setHasSearched(true);
+    }
+
+    function resetFilters() {
+        setSelectedCategory("");
+        setSelectedDate("");
+        setSelectedStatus("");
+        setSearchText("");
+        setFilteredGoals(allGoals);
+        setHasSearched(false);
+    }
+
     return (
         <div className="goalsList">
+            <fieldset>
+                <legend>Szűrési lehetőségek</legend>
+                <label>
+                    A cél típusának a kiválasztása
+                    <select
+                        value={selectedCategory}
+                        onChange={(event) => {
+                            setSelectedCategory(event.target.value);
+                            setSelectedStatus("");
+                            setHasSearched(false);
+                        }}
+                    >
+                        <option value="">Válassz egy elemet</option>
+                        <option value="all">Összes cél</option>
+                        <option value="count">Gyakoriság alapú célok</option>
+                        <option value="deadline">Határidő alapú célok</option>
+                    </select>
+                </label>
 
-            
+                <label>
+                    Státusz kiválasztása
+                    <select
+                        value={selectedStatus}
+                        onChange={(event) => setSelectedStatus(event.target.value)}
+                    >
+                        <option value="">Válassz egy státuszt</option>
+                        <option value="inProgress">Folyamatban</option>
+                        <option value="finished">Teljesített</option>
+                    </select>
+                </label>
+
+                <label>
+                    Szűrés dátum szerint
+                    <input
+                        type="date"
+                        value={selectedDate}
+                        onChange={(event) => setSelectedDate(event.currentTarget.value)}
+                    />
+                </label>
+
+                <label>
+                    Szűrés cím alapján
+                    <input
+                        type="text"
+                        placeholder="Keresés..."
+                        value={searchText}
+                        onChange={(event) => setSearchText(event.currentTarget.value)}
+                    />
+                </label>
+
+                <button
+                    disabled={selectedCategory === ""}
+                    onClick={filterGoals}>
+                    Szűrés
+                </button>
+
+                <button
+                    onClick={resetFilters}>
+                    Szűrők törlése
+                </button>
+            </fieldset>
+
+            {selectedCategory === "" && (
+                <p>Válassz egy szűrési lehetőséget</p>
+            )}
+
+            {selectedCategory !== "" && hasSearched && (
+                <GoalResult
+                    goals={filteredGoals}
+                    workouts={workouts}
+                    sports={sports}
+                />
+            )}
         </div>
     )
 }

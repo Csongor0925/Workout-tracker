@@ -23,7 +23,7 @@ export function TrainingHistory({ trainings, workouts, sports }: TrainingHistory
             if (!training.title.toLowerCase().includes(searchText.toLowerCase())) {
                 return false;
             }
-            
+
             if (selectedDate !== "" &&
                 training.date.slice(0, 10) !== selectedDate) {
                 return false;
@@ -72,7 +72,6 @@ export function TrainingHistory({ trainings, workouts, sports }: TrainingHistory
 
             <fieldset>
                 <legend>Szűrési lehetőségek</legend>
-
                 <label>
                     Szűrés kategóriák alapján
                     <select
@@ -82,7 +81,8 @@ export function TrainingHistory({ trainings, workouts, sports }: TrainingHistory
                             setSelectedId(null);
                             setHasSearched(false);
                             setFilteredTrainings(trainings);
-                        }}>
+                        }}
+                    >
                         <option value="">Válassz egy elemet</option>
                         <option value="all">Összes edzés</option>
                         <option value="sport">Sportág szerint</option>
@@ -95,7 +95,9 @@ export function TrainingHistory({ trainings, workouts, sports }: TrainingHistory
                         Szűrési érték kiválasztása
                         <select
                             value={selectedId ?? ""}
-                            onChange={(event) => setSelectedId(Number(event.currentTarget.value) || null)}
+                            onChange={(event) => setSelectedId(
+                                event.target.value === "" ? null : Number(event.currentTarget.value)
+                            )}
                         >
 
                             <option value="">Válassz egy elemet</option>
@@ -156,7 +158,7 @@ export function TrainingHistory({ trainings, workouts, sports }: TrainingHistory
 
             {selectedCategory !== "" && (selectedCategory === "all" || hasSearched) && (
                 <TrainingResults
-                    trainings={selectedCategory === "all" ? trainings : filteredTrainings}
+                    trainings={hasSearched ? filteredTrainings : trainings}
                     workouts={workouts}
                     sports={sports}
                 />
