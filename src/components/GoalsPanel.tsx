@@ -24,7 +24,7 @@ export function GoalsPanel({ sports, workouts, onAddCountGoal, onAddDeadlineGoal
                     name="goalType"
                     value="count"
                     checked={selectedGoalType === "count"}
-                    onChange={() => setSelectedGoalType("count")} />
+                    onChange={(event) => setSelectedGoalType(event.target.value)} />
                 Darabszám cél. A megadott heti edzésszám alapján kiszámítja, hogy pontosan mikorra várható a kijelölt cél elérése.
             </label>
 
@@ -34,7 +34,7 @@ export function GoalsPanel({ sports, workouts, onAddCountGoal, onAddDeadlineGoal
                     name="goalType"
                     value="deadline"
                     checked={selectedGoalType === "deadline"}
-                    onChange={() => setSelectedGoalType("deadline")} />
+                    onChange={(event) => setSelectedGoalType(event.target.value)} />
                 Határidős cél. A megadott határidő alapján kiszámítja, hogy pontosan heti hány edzésre van szükség a kijelölt cél eléréséhez.
             </label>
 

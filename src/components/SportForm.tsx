@@ -20,6 +20,7 @@ export function SportForm({ onAddSport }: SportFormProps) {
 
     return (
         <div className="sportForms">
+            
             <label>
                 A hozzáadandó sport neve
                 <input
