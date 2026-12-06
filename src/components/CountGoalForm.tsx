@@ -64,7 +64,7 @@ export function CountGoalForm({ sports, workouts, onAddCountGoal }: CountGoalFor
             </label>
 
             <label>
-                Tervezett heti edzések száma (a rendszer feltételezi, hogy 1 edzés 60 perc)
+                Tervezett heti edzések száma (a rendszer feltételezi, hogy 1 edzés időtartama 60 perc)
                 <input
                     type="number"
                     min="1"

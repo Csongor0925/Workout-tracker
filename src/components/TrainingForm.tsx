@@ -50,7 +50,6 @@ export function TrainingForm({ sports, workouts, countGoals, deadlineGoals, onAd
         const cleanDescription = description.trim();
 
         if (selectedWorkoutId === null || selectedGoalId === null || date < getCurrentDateTime()) {
-            alert("Múltbeli időpontot nem lehet megadni az edzés kezdetének!");
             return;
         }
 

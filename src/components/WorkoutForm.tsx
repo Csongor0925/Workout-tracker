@@ -1,12 +1,14 @@
 import { useState } from "react";
 import type { Sport } from "../App";
+import type { Workout } from "../App";
 
 export type WorkoutFormProps = {
     sports: Sport[];
+    workouts: Workout[];
     onAddWorkout: (sportId: number, name: string) => void;
 }
 
-export function WorkoutForm({ sports, onAddWorkout }: WorkoutFormProps) {
+export function WorkoutForm({ sports, workouts, onAddWorkout }: WorkoutFormProps) {
     const [name, setName] = useState("");
     const [selectedSportId, setSelectedSportId] = useState<number | null>(null);
 
@@ -18,6 +20,7 @@ export function WorkoutForm({ sports, onAddWorkout }: WorkoutFormProps) {
 
         onAddWorkout(selectedSportId, cleanName);
         setName("");
+        setSelectedSportId(null);
     }
 
     return (
@@ -56,6 +59,19 @@ export function WorkoutForm({ sports, onAddWorkout }: WorkoutFormProps) {
                 onClick={handleAddWorkout}>
                 Edzéssablon hozzáadása
             </button>
+
+            <label>
+                Eddig hozzáadott edzéssablonok listája
+                <select>
+                    <option>A rendszerben lévő edzéssablonok</option>
+
+                    {workouts.map(workout => (
+                        <option key={workout.id} value={workout.id}>
+                            {workout.name}
+                        </option>
+                    ))}
+                </select>
+            </label>
         </div>
     )
 }

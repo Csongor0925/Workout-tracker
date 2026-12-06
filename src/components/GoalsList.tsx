@@ -41,15 +41,11 @@ export function GoalsList({ sports, workouts, countGoals, deadlineGoals }: Goals
         }
 
         if (searchText !== "") {
-            results = results.filter(goal =>
-                goal.title.toLowerCase().includes(searchText.toLowerCase())
-            );
+            results = results.filter(goal => goal.title.toLowerCase().includes(searchText.toLowerCase()));
         }
 
         if (selectedDate !== "") {
-            results = results.filter(goal =>
-                goal.timeOfCreation.slice(0, 10) === selectedDate
-            );
+            results = results.filter(goal => goal.timeOfCreation.slice(0, 10) === selectedDate);
         }
 
         setFilteredGoals(results);
@@ -67,8 +63,12 @@ export function GoalsList({ sports, workouts, countGoals, deadlineGoals }: Goals
 
     return (
         <div className="goalsList">
+
+            <h2>Célok és a hozzájuk kapcsolódó részletes információk megtekintése</h2>
+
             <fieldset>
                 <legend>Szűrési lehetőségek</legend>
+
                 <label>
                     A cél típusának a kiválasztása
                     <select

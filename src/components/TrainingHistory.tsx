@@ -19,40 +19,37 @@ export function TrainingHistory({ trainings, workouts, sports }: TrainingHistory
     const [hasSearched, setHasSearched] = useState(false);
 
     function filterTrainings() {
-        const result = trainings.filter(training => {
-            if (!training.title.toLowerCase().includes(searchText.toLowerCase())) {
-                return false;
-            }
+        let results: Training[] = [];
 
-            if (selectedDate !== "" &&
-                training.date.slice(0, 10) !== selectedDate) {
-                return false;
-            }
+        if (selectedCategory === "all") {
+            results = trainings;
+        }
 
-            if (selectedCategory === "all") {
-                return true;
-            }
+        else if (selectedCategory === "sport") {
+            results = trainings.filter(training => {
+                const workout = workouts.find(workout => workout.id === training.workoutId);
 
-            if (selectedId === null) {
-                return false;
-            }
+                if (workout === undefined) {
+                    return false;
+                }
 
-            if (selectedCategory === "workout") {
-                return training.workoutId === selectedId;
-            }
+                return workout.sportId === selectedId;
+            });
+        }
 
-            if (selectedCategory === "sport") {
-                const workout = workouts.find(
-                    workout => workout.id === training.workoutId
-                );
+        else if (selectedCategory === "workout") {
+            results = trainings.filter(training => training.workoutId === selectedId);
+        }
 
-                return workout?.sportId === selectedId;
-            }
+        if (searchText !== "") {
+            results = results.filter(training => training.title.toLowerCase().includes(searchText.toLowerCase()));
+        }
 
-            return false;
-        });
+        if (selectedDate !== "") {
+            results = results.filter(training => training.date.slice(0, 10) === selectedDate);
+        }
 
-        setFilteredTrainings(result);
+        setFilteredTrainings(results);
         setHasSearched(true);
     }
 
@@ -72,6 +69,7 @@ export function TrainingHistory({ trainings, workouts, sports }: TrainingHistory
 
             <fieldset>
                 <legend>Szűrési lehetőségek</legend>
+
                 <label>
                     Szűrés kategóriák alapján
                     <select
@@ -99,7 +97,6 @@ export function TrainingHistory({ trainings, workouts, sports }: TrainingHistory
                                 event.target.value === "" ? null : Number(event.currentTarget.value)
                             )}
                         >
-
                             <option value="">Válassz egy elemet</option>
 
                             {selectedCategory === "sport" &&

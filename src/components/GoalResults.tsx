@@ -13,11 +13,7 @@ export type GoalResultsProps = {
 export function GoalResult({ sports, workouts, goals }: GoalResultsProps) {
 
     const percentages = useMemo(() => {
-        return goals.map(goal =>
-            goal.targetCount > 0
-                ? Math.round((goal.progress / goal.targetCount) * 100)
-                : 0
-        );
+        return goals.map(goal => goal.targetCount > 0 ? Math.round((goal.progress / goal.targetCount) * 100) : 0);
     }, [goals]);
 
     return (
@@ -28,13 +24,8 @@ export function GoalResult({ sports, workouts, goals }: GoalResultsProps) {
             )}
 
             {goals.map((goal, index) => {
-                const workout = workouts.find(
-                    workout => workout.id === goal.workoutId
-                );
-
-                const sport = sports.find(
-                    sport => sport.id === workout?.sportId
-                );
+                const workout = workouts.find(workout => workout.id === goal.workoutId);
+                const sport = sports.find(sport => sport.id === workout?.sportId);
 
                 if (workout === undefined || sport === undefined) {
                     return;

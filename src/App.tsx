@@ -332,6 +332,7 @@ export function App() {
             {page === "sport" && (
                 <div>
                     <SportForm
+                        sport={sports}
                         onAddSport={addSport} />
 
                     <button
@@ -350,6 +351,7 @@ export function App() {
                 <div>
                     <WorkoutForm
                         sports={sports}
+                        workouts={workouts}
                         onAddWorkout={addWorkout} />
 
                     <button
@@ -413,6 +415,8 @@ export function App() {
                     <GoalsPanel
                         sports={sports}
                         workouts={workouts}
+                        countGoals={countGoals}
+                        deadlineGoals={deadlineGoals}
                         onAddCountGoal={addCountGoal}
                         onAddDeadlineGoal={addDeadlineGoal}
                     />
