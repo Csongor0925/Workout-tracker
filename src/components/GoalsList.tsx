@@ -133,9 +133,9 @@ export function GoalsList({ sports, workouts, countGoals, deadlineGoals }: Goals
                 <p>Válassz egy szűrési lehetőséget</p>
             )}
 
-            {selectedCategory !== "" && hasSearched && (
+            {selectedCategory !== "" && (selectedCategory === "all" || hasSearched) && (
                 <GoalResult
-                    goals={filteredGoals}
+                    goals={hasSearched ? filteredGoals : allGoals}
                     workouts={workouts}
                     sports={sports}
                 />

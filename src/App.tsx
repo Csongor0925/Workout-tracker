@@ -8,6 +8,8 @@ import { DeletePanel } from './components/DeletePanel';
 import { TrainingHistory } from './components/TrainingHistory';
 import { GoalsPanel } from './components/GoalsPanel';
 import { GoalsList } from './components/GoalsList';
+import { Statistics } from './components/Statistics';
+import './app.css'
 
 export type Sport = {
     id: number;
@@ -110,7 +112,7 @@ export function App() {
             return;
         }
 
-        setSports([...sports, newSport]);
+        setSports([...sports, newSport]); 
         alert("A sportág hozzáadása a rendszerhez sikeresen megtörtént!");
     }
 
@@ -324,7 +326,7 @@ export function App() {
             )}
 
             {page !== "home" && (
-                <button onClick={() => setPage("home")}>
+                <button className="app btn btn-secondary back-button" onClick={() => setPage("home")}>
                     Vissza a főoldalra
                 </button>
             )}
@@ -366,6 +368,24 @@ export function App() {
                 </div>
             )}
 
+            {page === "goals" && (
+                <div>
+                    <GoalsPanel
+                        sports={sports}
+                        workouts={workouts}
+                        countGoals={countGoals}
+                        deadlineGoals={deadlineGoals}
+                        onAddCountGoal={addCountGoal}
+                        onAddDeadlineGoal={addDeadlineGoal}
+                    />
+
+                    <button
+                        onClick={() => setPage("goalsList")}>
+                        Célok megtekintése
+                    </button>
+                </div>
+            )}
+
             {page === "training" && (
                 <div>
                     <TrainingForm
@@ -387,6 +407,33 @@ export function App() {
                 </div>
             )}
 
+            {page === "statistics" && (
+                <Statistics 
+                    sports={sports}
+                    workouts={workouts}
+                    trainings={trainings}
+                    countGoals={countGoals}
+                    deadlineGoals={deadlineGoals}
+                />
+            )}
+
+             {page === "history" && (
+                <TrainingHistory
+                    trainings={trainings}
+                    workouts={workouts}
+                    sports={sports}
+                />
+            )}
+
+            {page === "goalsList" && (
+                <GoalsList
+                    sports={sports}
+                    workouts={workouts}
+                    countGoals={countGoals}
+                    deadlineGoals={deadlineGoals}
+                />
+            )}
+
             {page === "deletes" && (
                 <DeletePanel
                     sports={sports}
@@ -402,40 +449,6 @@ export function App() {
                 />
             )}
 
-            {page === "history" && (
-                <TrainingHistory
-                    trainings={trainings}
-                    workouts={workouts}
-                    sports={sports}
-                />
-            )}
-
-            {page === "goals" && (
-                <div>
-                    <GoalsPanel
-                        sports={sports}
-                        workouts={workouts}
-                        countGoals={countGoals}
-                        deadlineGoals={deadlineGoals}
-                        onAddCountGoal={addCountGoal}
-                        onAddDeadlineGoal={addDeadlineGoal}
-                    />
-
-                    <button
-                        onClick={() => setPage("goalsList")}>
-                        Célok megtekintése
-                    </button>
-                </div>
-            )}
-
-            {page === "goalsList" && (
-                <GoalsList
-                    sports={sports}
-                    workouts={workouts}
-                    countGoals={countGoals}
-                    deadlineGoals={deadlineGoals}
-                />
-            )}
         </>
     )
 }

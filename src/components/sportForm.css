@@ -1,0 +1,12 @@
+.sportForm button:disabled {
+    background-color: red;
+}
+
+.sportForm button:enabled {
+    background-color: green;
+}
+
+.sportInput {
+    display: flex;
+    flex-direction: row;
+}

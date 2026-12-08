@@ -1,3 +1,5 @@
+import './menu.css'
+
 export type MenuProps = {
     onPageChange: (pageName: string) => void;
 }
@@ -6,30 +8,30 @@ export type MenuProps = {
 export function Menu({ onPageChange }: MenuProps) {
 
     return (
-        <div className="menu">
+        <div className="menu row">
             <h1>Üdvözöllek a főoldalon. Kérlek válassz egy menüpontot</h1>
-            <button onClick={() => onPageChange("sport")}>
+            <button className="btn btn-primary col-6" onClick={() => onPageChange("sport")}>
                 Új Sportág hozzáadása
             </button>
-            <button onClick={() => onPageChange("workout")}>
+            <button className="btn btn-primary col-6" onClick={() => onPageChange("workout")}>
                 Új workout sablon hozzáadása
             </button>
-            <button onClick={() => onPageChange("training")}>
+            <button className="btn btn-secondary col-6" onClick={() => onPageChange("goals")}>
+                Új cél hozzáadása 
+            </button>
+            <button className="btn btn-secondary col-6" onClick={() => onPageChange("training")}>
                 Új edzés hozzáadása
             </button>
-            <button onClick={() => onPageChange("statistics")}>
+            <button className="btn btn-primary col-6" onClick={() => onPageChange("statistics")}>
                 Statisztikák megnyitása
             </button>
-            <button onClick={() => onPageChange("history")}>
+            <button className="btn btn-primary col-6" onClick={() => onPageChange("history")}>
                 Edzéstörténet megnyitása
             </button>
-            <button onClick={() => onPageChange("goals")}>
-                Cél hozzáadása a rendszerhez
-            </button>
-             <button onClick={() => onPageChange("goalsList")}>
+             <button className="btn btn-secondary col-6" onClick={() => onPageChange("goalsList")}>
                 Célok megtekintése
             </button>
-             <button onClick={() => onPageChange("deletes")}>
+             <button className="btn btn-secondary col-6" onClick={() => onPageChange("deletes")}>
                 Meglévő sportok, edzéssablonok, edzések és célok törlése
             </button>
         </div>
