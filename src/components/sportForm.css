@@ -1,12 +1,35 @@
 .sportForm button:disabled {
     background-color: red;
+    color: white;
 }
 
 .sportForm button:enabled {
     background-color: green;
+    color: white;
 }
 
 .sportInput {
     display: flex;
     flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.sportInput input,
+.sportInput button {
+    height: 45px;
+}
+
+.sportInput .seconLabel {
+    margin-left: 200px;
+}
+
+.sportInput label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    white-space: nowrap;
+    gap: 10px;
 }

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Sport } from "../App";
 import type { Workout } from "../App";
+import './workoutForm.css'
 
 export type WorkoutFormProps = {
     sports: Sport[];
@@ -24,45 +25,48 @@ export function WorkoutForm({ sports, workouts, onAddWorkout }: WorkoutFormProps
     }
 
     return (
-        <div className="workoutForms">
+        <div className="workoutForm">
+            <h1>Új edzéssablon hozzáadása a rendszerhez</h1>
 
-            <label>
-                Az új edzéssablon neve
-                <input
-                    type="text"
-                    placeholder="Edzés neve"
-                    value={name}
-                    onChange={(event) => setName(event.currentTarget.value)}
-                />
-            </label>
+            <div className="workoutInput">
+                <label className="form-label mb-0">
+                    Az új edzéssablon neve
+                    <input className="form-control"
+                        type="text"
+                        placeholder="Edzés neve"
+                        value={name}
+                        onChange={(event) => setName(event.currentTarget.value)}
+                    />
+                </label>
 
-            <label>
-                Sportág kiválasztása az edzéssablonhoz
-                <select
-                    value={selectedSportId ?? ""}
-                    onChange={(event) => setSelectedSportId(
-                        event.target.value === "" ? null : Number(event.target.value)
-                    )}
-                >
-                    <option value="">Válasszon sportágot</option>
-                    
-                    {sports.map((sport) => (
-                        <option key={sport.id} value={sport.id}>
-                            {sport.name}
-                        </option>
-                    ))}
-                </select>
-            </label>
+                <label className="form-label mb-0">
+                    Sportág kiválasztása az edzéssablonhoz
+                    <select className="form-select"
+                        value={selectedSportId ?? ""}
+                        onChange={(event) => setSelectedSportId(
+                            event.target.value === "" ? null : Number(event.target.value)
+                        )}
+                    >
+                        <option value="">Válasszon sportágot</option>
 
-            <button
-                disabled={selectedSportId === null || name.trim().length === 0}
-                onClick={handleAddWorkout}>
-                Edzéssablon hozzáadása
-            </button>
+                        {sports.map((sport) => (
+                            <option key={sport.id} value={sport.id}>
+                                {sport.name}
+                            </option>
+                        ))}
+                    </select>
+                </label>
 
-            <label>
+                <button className="btn"
+                    disabled={selectedSportId === null || name.trim().length === 0}
+                    onClick={handleAddWorkout}>
+                    Edzéssablon hozzáadása
+                </button>
+            </div>
+
+            <label className="descriptionLabel form-label mb-0">
                 Eddig hozzáadott edzéssablonok listája
-                <select>
+                <select className="form-select">
                     <option>A rendszerben lévő edzéssablonok</option>
 
                     {workouts.map(workout => (

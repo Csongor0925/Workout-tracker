@@ -1,5 +1,6 @@
 import type { Sport } from "../App";
 import type { Workout } from "../App";
+import './trainingForm.css'
 
 export type SportAndWorkoutSelectorProps = {
     sports: Sport[];
@@ -16,10 +17,10 @@ export function SportAndWorkoutSelector({ sports, workouts, selectedSportId, sel
     const filteredWorkouts = workouts.filter(workout => workout.sportId === selectedSportId);
 
     return (
-        <div className="sportAndWorkoutSelector">
-            <label>
+        <div className="trainingInputFirst">
+            <label className="form-label">
                 Sportág választása
-                <select
+                <select className="form-select"
                     value={selectedSportId ?? ""}
                     onChange={(event) => { onSportChange(
                         event.target.value === "" ? null : Number(event.target.value));
@@ -36,9 +37,9 @@ export function SportAndWorkoutSelector({ sports, workouts, selectedSportId, sel
                 </select>
             </label>
 
-            <label>
+            <label className="form-label">
                 Edzéssablon választása
-                <select
+                <select className="form-select"
                     value={selectedWorkoutId ?? ""}
                     onChange={(event) => onWorkoutChange(
                         event.target.value === "" ? null : Number(event.target.value)

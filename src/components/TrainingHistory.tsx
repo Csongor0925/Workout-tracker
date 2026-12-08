@@ -2,15 +2,20 @@ import { useState } from "react";
 import type { Training } from "../App";
 import type { Workout } from "../App";
 import type { Sport } from "../App";
+import type { CountGoal } from "../App";
+import type { DeadlineGoal } from "../App";
 import { TrainingResults } from "./TrainingResults";
 
 export type TrainingHistoryProps = {
     trainings: Training[];
     workouts: Workout[];
     sports: Sport[];
+    countGoals: CountGoal[];
+    deadlineGoals: DeadlineGoal[];
+
 }
 
-export function TrainingHistory({ trainings, workouts, sports }: TrainingHistoryProps) {
+export function TrainingHistory({ trainings, workouts, sports, countGoals, deadlineGoals }: TrainingHistoryProps) {
     const [selectedCategory, setSelectedCategory] = useState("");
     const [selectedDate, setSelectedDate] = useState("");
     const [selectedId, setSelectedId] = useState<number | null>(null);
@@ -158,6 +163,8 @@ export function TrainingHistory({ trainings, workouts, sports }: TrainingHistory
                     trainings={hasSearched ? filteredTrainings : trainings}
                     workouts={workouts}
                     sports={sports}
+                    countGoals={countGoals}
+                    deadlineGoals={deadlineGoals}
                 />
             )}
         </div>

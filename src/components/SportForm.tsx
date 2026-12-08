@@ -25,35 +25,37 @@ export function SportForm({ sport, onAddSport }: SportFormProps) {
         <div className="sportForm">
             <h1>Új sportág hozzáadása a rendszerhez</h1>
 
-            <label className=" sportInput form-label col-3">
-                A hozzáadandó sport neve:
-                <input className="form-control"
-                    type="text"
-                    title="Az új sportágnak egyedinek kell lennie"
-                    placeholder="Sportág neve"
-                    value={name}
-                    onChange={(event) => setName(event.currentTarget.value)}
-                />
-            </label>
+            <div className="sportInput">
+                <label className="form-label mb-0">
+                    A hozzáadandó sport neve:
+                    <input className="form-control"
+                        type="text"
+                        title="Az új sportágnak egyedinek kell lennie"
+                        placeholder="Sportág neve"
+                        value={name}
+                        onChange={(event) => setName(event.currentTarget.value)}
+                    />
+                </label>
 
-            <button
-                disabled={name.trim().length === 0}
-                onClick={handleAddSport}>
-                Sportág hozzáadása
-            </button>
+                <button className="btn"
+                    disabled={name.trim().length === 0}
+                    onClick={handleAddSport}>
+                    Sportág hozzáadása
+                </button>
 
-            <label>
-                Eddig hozzáadott sportágak listája
-                <select>
-                    <option value="">A rendszerben lévő sportágak</option>
+                <label className="seconLabel form-label mb-0">
+                    Eddig hozzáadott sportágak listája
+                    <select className="form-select">
+                        <option value="">A rendszerben lévő sportágak</option>
 
-                    {sport.map(sport => (
-                        <option key={sport.id} value={sport.id}>
-                            {sport.name}
-                        </option>
-                    ))}
-                </select>
-            </label>
+                        {sport.map(sport => (
+                            <option key={sport.id} value={sport.id}>
+                                {sport.name}
+                            </option>
+                        ))}
+                    </select>
+                </label>
+            </div>
         </div>
     )
 }

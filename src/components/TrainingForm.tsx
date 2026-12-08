@@ -4,6 +4,7 @@ import type { Workout } from "../App";
 import type { CountGoal } from "../App";
 import type { DeadlineGoal } from "../App";
 import { SportAndWorkoutSelector } from "./SportAndWorkoutSelector";
+import './trainingForm.css'
 
 export type TrainingFormProps = {
     sports: Sport[];
@@ -65,29 +66,32 @@ export function TrainingForm({ sports, workouts, countGoals, deadlineGoals, onAd
     }
 
     return (
-        <div className="trainingForms">
+        <div className="trainingForm">
+            <h1>Új edzés hozzáadása a rendszerhez</h1>
 
-            <label>
-                Az edzés ideje
-                <input
-                    type="datetime-local"
-                    value={date}
-                    min={getCurrentDateTime()}
-                    onChange={(event) => setDate(event.target.value)}
-                />
-            </label>
+            <div className="trainingInputFirst">
+                <label className="form-label">
+                    Az edzés ideje
+                    <input className="form-control"
+                        type="datetime-local"
+                        value={date}
+                        min={getCurrentDateTime()}
+                        onChange={(event) => setDate(event.target.value)}
+                    />
+                </label>
 
-            <label>
-                Az edzés hossza percben
-                <input
-                    type="number"
-                    min="1"
-                    step="1"
-                    placeholder="Időtartam (perc)"
-                    value={duration}
-                    onChange={(event) => setDuration(event.target.value)}
-                />
-            </label>
+                <label className="form-label">
+                    Az edzés hossza percben
+                    <input className="form-control"
+                        type="number"
+                        min="1"
+                        step="1"
+                        placeholder="Időtartam (perc)"
+                        value={duration}
+                        onChange={(event) => setDuration(event.target.value)}
+                    />
+                </label>
+            </div>
 
             <SportAndWorkoutSelector
                 sports={sports}
@@ -102,62 +106,66 @@ export function TrainingForm({ sports, workouts, countGoals, deadlineGoals, onAd
                 }}
             />
 
-            <label>
-                Edzés neve
-                <input
-                    type="text"
-                    placeholder="Edzés címe..."
-                    value={title}
-                    onChange={(event) => setTitle(event.target.value)}
-                />
-            </label>
+            <div className="trainingInputSecond">
+                <label className="form-label">
+                    Edzés neve
+                    <input className="form-control"
+                        type="text"
+                        placeholder="Edzés címe..."
+                        value={title}
+                        onChange={(event) => setTitle(event.target.value)}
+                    />
+                </label>
 
-            <label>
-                Az edzéshez tartozó cél típusa
-                <select
-                    value={selectedGoalType}
-                    onChange={(event) => {
-                        setSelectedGoalType(event.target.value);
-                        setSelectedGoalId(null);
-                    }}>
-                    <option value="">Válassz egy elemet</option>
-                    <option value="count">Gyakoriság alapú cél</option>
-                    <option value="deadline">Határidő alapú cél</option>
-                </select>
-            </label>
+                <label className="form-label">
+                    Az edzéshez tartozó cél típusa
+                    <select className="form-select"
+                        value={selectedGoalType}
+                        onChange={(event) => {
+                            setSelectedGoalType(event.target.value);
+                            setSelectedGoalId(null);
+                        }}>
+                        <option value="">Válassz egy elemet</option>
+                        <option value="count">Gyakoriság alapú cél</option>
+                        <option value="deadline">Határidő alapú cél</option>
+                    </select>
+                </label>
 
-            <label>
-                Az edzéshez tartozó konkrét cél (ha üres, akkor ehhez a típushoz nem tartozik konkrét cél a megadott sportág és edzéssablon komninációval)
-                <select
-                    value={selectedGoalId ?? ""}
-                    onChange={(event) => setSelectedGoalId(
-                        event.target.value === "" ? null : Number(event.target.value)
-                    )}
-                >
-                    <option value="">Válassz egy célt</option>
+                <label className="form-label">
+                    Az edzéshez tartozó konkrét cél
+                    <select className="form-select"
+                        value={selectedGoalId ?? ""}
+                        onChange={(event) => setSelectedGoalId(
+                            event.target.value === "" ? null : Number(event.target.value)
+                        )}
+                    >
+                        <option value="">Válassz egy célt</option>
 
-                    {filteredGoals.map((goal) => (
-                    <option key={goal.id} value={goal.id}>
-                        {goal.title}
-                    </option>
-                    ))}
-                </select>
-            </label>
+                        {filteredGoals.map((goal) => (
+                            <option key={goal.id} value={goal.id}>
+                                {goal.title}
+                            </option>
+                        ))}
+                    </select>
+                </label>
+            </div>
 
-            <label>
-                Edzés leírása (opcionális)
-                <textarea
-                    placeholder="Edzés leírása..."
-                    value={description}
-                    onChange={(event) => setDescription(event.target.value)}
-                />
-            </label>
+            <div className="trainingInputThird">
+                <label className="form-label">
+                    Edzés leírása (opcionális)
+                    <textarea className="form-control"
+                        placeholder="Edzés leírása..."
+                        value={description}
+                        onChange={(event) => setDescription(event.target.value)}
+                    />
+                </label>
 
-            <button
-                disabled={date.trim().length === 0 || title.trim().length === 0 || duration.trim().length === 0 || !Number.isInteger(Number(duration)) || Number(duration) <= 0 || selectedSportId === null || selectedWorkoutId === null || selectedGoalType === "" || selectedGoalId === null || date < getCurrentDateTime()}
-                onClick={handleAddTraining}>
-                Edzés hozzáadása
-            </button>
+                <button className="btn"
+                    disabled={date.trim().length === 0 || title.trim().length === 0 || duration.trim().length === 0 || !Number.isInteger(Number(duration)) || Number(duration) <= 0 || selectedSportId === null || selectedWorkoutId === null || selectedGoalType === "" || selectedGoalId === null || date < getCurrentDateTime()}
+                    onClick={handleAddTraining}>
+                    Edzés hozzáadása
+                </button>
+            </div>
         </div>
     )
 }

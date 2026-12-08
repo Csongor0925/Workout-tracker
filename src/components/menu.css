@@ -11,6 +11,7 @@ h1 {
     min-height: 100vh;
     align-content: flex-start;
     padding-top: 50px;
+    column-gap: 10px;
 }
 
 body {
@@ -19,4 +20,6 @@ body {
 
 .menu .btn {
     padding: 25px;
+    margin-bottom: 10px;
+    width: calc(50% - 5px);
 }

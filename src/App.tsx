@@ -337,12 +337,12 @@ export function App() {
                         sport={sports}
                         onAddSport={addSport} />
 
-                    <button
+                    <button className="sportButton btn btn-secondary"
                         onClick={() => setPage("workout")}>
                         Ugrás az edzéssablonokhoz
                     </button>
 
-                    <button
+                    <button className="btn btn-secondary"
                         onClick={() => setPage("training")}>
                         Ugrás az edzésekhez
                     </button>
@@ -356,12 +356,12 @@ export function App() {
                         workouts={workouts}
                         onAddWorkout={addWorkout} />
 
-                    <button
+                    <button className="workoutButton btn btn-secondary"
                         onClick={() => setPage("sport")}>
                         Vissza a sportágakhoz
                     </button>
 
-                    <button
+                    <button className="workoutButton btn btn-secondary"
                         onClick={() => setPage("training")}>
                         Ugrás az edzésekhez
                     </button>
@@ -395,12 +395,12 @@ export function App() {
                         deadlineGoals={deadlineGoals}
                         onAddTraining={addTraining} />
 
-                    <button
+                    <button className="trainingButton btn btn-secondary"
                         onClick={() => setPage("sport")}>
                         Vissza a sportágakhoz
                     </button>
 
-                    <button
+                    <button className="btn btn-secondary"
                         onClick={() => setPage("workout")}>
                         Vissza az edzéssablonokhoz
                     </button>
@@ -422,6 +422,8 @@ export function App() {
                     trainings={trainings}
                     workouts={workouts}
                     sports={sports}
+                    countGoals={countGoals}
+                    deadlineGoals={deadlineGoals}
                 />
             )}
 

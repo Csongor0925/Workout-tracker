@@ -1,0 +1,51 @@
+.trainingForm button:disabled {
+    background-color: red;
+    color: white;
+}
+
+.trainingForm button:enabled {
+    background-color: green;
+    color: white;
+}
+
+.trainingInputFirst {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.trainingInputSecond {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.trainingInputThird {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.trainingInputThird button {
+    height: 62px;
+}
+
+.trainingInputFirst label,
+.trainingInputSecond label,
+.trainingInputThird label {
+    display: grid;
+    grid-template-columns: 280px 220px;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    margin-bottom: 0;
+}

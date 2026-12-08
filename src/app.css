@@ -1,8 +1,21 @@
 .app {
     position: fixed;
-    bottom: 0px;
-    left: 0px;
+    bottom: 10px;
+    left: 10px;
     width: 250px;
     height: 70px;
     font-size: 22px;
+}
+
+.sportButton {
+    margin-right: 10px;
+}
+
+.workoutButton {
+    margin-right: 10px;
+    margin-top: 30px;
+}
+
+.trainingButton {
+    margin-right: 10px;
 }
