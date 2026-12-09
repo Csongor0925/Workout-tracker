@@ -4,6 +4,7 @@ import type { Workout } from "../App";
 import type { Sport } from "../App";
 import type { CountGoal } from "../App";
 import type { DeadlineGoal } from "../App";
+import './goalResult.css'
 
 export type GoalsListProps = {
     sports: Sport[];
@@ -64,14 +65,14 @@ export function GoalsList({ sports, workouts, countGoals, deadlineGoals }: Goals
     return (
         <div className="goalsList">
 
-            <h2>Célok és a hozzájuk kapcsolódó részletes információk megtekintése</h2>
+            <h1>Célok és a hozzájuk kapcsolódó részletes információk megtekintése</h1>
 
             <fieldset>
                 <legend>Szűrési lehetőségek</legend>
 
-                <label>
+                <label className="form-label">
                     A cél típusának a kiválasztása
-                    <select
+                    <select className="form-select"
                         value={selectedCategory}
                         onChange={(event) => {
                             setSelectedCategory(event.target.value);
@@ -86,9 +87,9 @@ export function GoalsList({ sports, workouts, countGoals, deadlineGoals }: Goals
                     </select>
                 </label>
 
-                <label>
+                <label className="form-label">
                     Státusz kiválasztása
-                    <select
+                    <select className="form-select"
                         value={selectedStatus}
                         onChange={(event) => setSelectedStatus(event.target.value)}
                     >
@@ -98,18 +99,18 @@ export function GoalsList({ sports, workouts, countGoals, deadlineGoals }: Goals
                     </select>
                 </label>
 
-                <label>
+                <label className="form-label">
                     Szűrés dátum szerint
-                    <input
+                    <input className="form-control"
                         type="date"
                         value={selectedDate}
                         onChange={(event) => setSelectedDate(event.currentTarget.value)}
                     />
                 </label>
 
-                <label>
+                <label className="form-label">
                     Szűrés cím alapján
-                    <input
+                    <input className="form-control"
                         type="text"
                         placeholder="Keresés..."
                         value={searchText}
@@ -117,13 +118,13 @@ export function GoalsList({ sports, workouts, countGoals, deadlineGoals }: Goals
                     />
                 </label>
 
-                <button
+                <button className="btn"
                     disabled={selectedCategory === ""}
                     onClick={filterGoals}>
                     Szűrés
                 </button>
 
-                <button
+                <button className="btn"
                     onClick={resetFilters}>
                     Szűrők törlése
                 </button>

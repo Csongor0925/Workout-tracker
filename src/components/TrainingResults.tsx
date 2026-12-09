@@ -3,6 +3,7 @@ import type { Workout } from "../App";
 import type { Training } from "../App";
 import type { CountGoal } from "../App";
 import type { DeadlineGoal } from "../App";
+import './trainingHistory.css'
 
 export type TrainingResultsProps = {
     trainings: Training[];
@@ -33,7 +34,7 @@ export function TrainingResults({ trainings, workouts, sports, countGoals, deadl
                 }
 
                 return (
-                    <div key={training.id}>
+                    <div key={training.id} className="card trainingCard">
                         <h4> {index + 1}. találat</h4>
                         <p>Cím: {training.title}</p>
                         <p>Sportág: {sport.name}</p>

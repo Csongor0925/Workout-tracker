@@ -1,0 +1,80 @@
+.trainingHistory button:disabled {
+    background-color: red;
+    color: white;
+}
+
+.trainingHistory button:enabled {
+    background-color: green;
+    color: white;
+}
+
+.trainingHistory {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.trainingHistory h2,
+.trainingHistory h3,
+.trainingHistory legend {
+    text-align: center;
+}
+
+.trainingHistory legend {
+    font-weight: bold;
+    margin-bottom: 30px;
+    float: none;
+    grid-column: 1 / -1;
+}
+
+.trainingHistory fieldset {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.trainingHistory fieldset label {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.trainingHistory fieldset button {
+    height: 45px;
+}
+
+.trainingHistoryButtons {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.trainingHistoryButtons button {
+    flex: 1;
+    height: 45px;
+}
+
+.trainingResults h3{
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.trainingCard {
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background-color: white;
+    font-weight: normal;
+    width: 100%;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}

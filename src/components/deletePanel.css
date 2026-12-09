@@ -1,0 +1,62 @@
+.deletePanel button:disabled {
+    background-color: red;
+    color: white;
+}
+
+.deletePanel button:enabled {
+    background-color: green;
+    color: white;
+}
+
+.deletePanel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+    width: 100%;
+    max-width: 700px;
+    margin: 25px auto 40px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+}
+
+.deleteHeader {
+    margin-top: 20px;
+    margin-bottom: 0px;
+}
+
+.deletePanel > label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    font-weight: bold;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.deletePanel input[type="radio"] {
+    order: -1;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.deletePanel > label:has(input:checked) {
+    background-color: #e7f1ff;
+    border-color: #0d6efd;
+}
+
+.deletePanel > select,
+.deletePanel > button {
+    height: 45px;
+}
+
+.deletePanel > button {
+    padding: 0 30px;
+}

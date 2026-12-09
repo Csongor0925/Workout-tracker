@@ -1,0 +1,73 @@
+.goalsPanel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.goalsPanel h3,
+.goalsPanel h2 {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.goalsPanel > label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.countGoalForm,
+.deadlineGoalForm {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 30px 10px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.countGoalForm > label,
+.deadlineGoalForm > label {
+    display: grid;
+    grid-template-columns: 280px 220px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0;
+}
+
+.goalsPanel > label input[type="radio"] {
+    order: -1;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+}
+
+.goalsPanel > label:has(select) {
+    display: grid;
+    grid-template-columns: 350px 450px;
+    align-items: center;
+    gap: 10px;
+}
+
+.countGoalForm button:disabled,
+.deadlineGoalForm button:disabled {
+    background-color: red;
+    color: white;
+}
+
+.countGoalForm button:enabled,
+.deadlineGoalForm button:enabled {
+    background-color: green;
+    color: white;
+}
+
+.countGoalForm textarea,
+.deadlineGoalForm textarea,
+.countGoalForm button,
+.deadlineGoalForm button {
+    height: 65px;
+}

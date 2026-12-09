@@ -5,6 +5,7 @@ import type { CountGoal } from "../App";
 import type { DeadlineGoal } from "../App";
 import { CountGoalForm } from "./CountGoalForm";
 import { DeadlineGoalForm } from "./DeadlineGoalForm";
+import './goalsPanel.css'
 
 export type GoalsPanelProps = {
     sports: Sport[];
@@ -20,12 +21,12 @@ export function GoalsPanel({ sports, workouts, countGoals, deadlineGoals, onAddC
 
     return (
         <div className="goalsPanel">
-            <h2>Célok létrehozása</h2>
-            <p>Válaszd ki, hogy pontosan milyen célt szeretnél létrehozni:</p>
+            <h1>Új cél hozzáadása a rendszerhez</h1>
+            <h3>Válaszd ki, hogy pontosan milyen célt szeretnél létrehozni:</h3>
             
-            <label>
-                Darabszám cél. A megadott heti edzésszám alapján kiszámítja, hogy pontosan mikorra várható a kijelölt cél elérése
-                <input
+            <label className="form-label">
+                Darabszám cél. A megadott heti edzésszám alapján kiszámítja, hogy pontosan hány hét van hátra a meghatározott cél eléréséig
+                <input form-check-input
                     type="radio"
                     name="goalType"
                     value="count"
@@ -34,9 +35,9 @@ export function GoalsPanel({ sports, workouts, countGoals, deadlineGoals, onAddC
                 />
             </label>
 
-            <label>
+            <label className="form-label">
                 Határidős cél. A megadott határidő alapján kiszámítja, hogy pontosan heti hány edzésre van szükség a kijelölt cél eléréséhez
-                <input
+                <input form-check-input
                     type="radio"
                     name="goalType"
                     value="deadline"
@@ -61,9 +62,9 @@ export function GoalsPanel({ sports, workouts, countGoals, deadlineGoals, onAddC
                 />
             )}
 
-            <label>
+            <label className="form-label">
                 Eddig hozzáadott darabszám célok listája
-                <select>
+                <select className="form-select">
                     <option>A rendszerben lévő darabszám célok</option>
 
                     {countGoals.map(countGoal => (
@@ -74,9 +75,9 @@ export function GoalsPanel({ sports, workouts, countGoals, deadlineGoals, onAddC
                     </select>
             </label>
 
-            <label>
+            <label className="form-label">
                 Eddig hozzáadott határidős célok listája
-                <select>
+                <select className="form-select">
                     <option>A rendszerben lévő határidős célok</option>
 
                     {deadlineGoals.map(deadlineGoal => (

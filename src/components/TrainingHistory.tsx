@@ -5,6 +5,7 @@ import type { Sport } from "../App";
 import type { CountGoal } from "../App";
 import type { DeadlineGoal } from "../App";
 import { TrainingResults } from "./TrainingResults";
+import './trainingHistory.css'
 
 export type TrainingHistoryProps = {
     trainings: Training[];
@@ -75,9 +76,9 @@ export function TrainingHistory({ trainings, workouts, sports, countGoals, deadl
             <fieldset>
                 <legend>Szűrési lehetőségek</legend>
 
-                <label>
+                <label className="form-label">
                     Szűrés kategóriák alapján
-                    <select
+                    <select className="form-select"
                         value={selectedCategory}
                         onChange={(event) => {
                             setSelectedCategory(event.currentTarget.value);
@@ -94,9 +95,9 @@ export function TrainingHistory({ trainings, workouts, sports, countGoals, deadl
                 </label>
 
                 {selectedCategory !== "" && selectedCategory !== "all" && (
-                    <label>
+                    <label className="form-label">
                         Szűrési érték kiválasztása
-                        <select
+                        <select className="form-select"
                             value={selectedId ?? ""}
                             onChange={(event) => setSelectedId(
                                 event.target.value === "" ? null : Number(event.currentTarget.value)
@@ -123,18 +124,18 @@ export function TrainingHistory({ trainings, workouts, sports, countGoals, deadl
                     </label>
                 )}
 
-                <label>
+                <label className="form-label">
                     Szűrés dátum szerint
-                    <input
+                    <input className="form-control"
                         type="date"
                         value={selectedDate}
                         onChange={(event) => setSelectedDate(event.currentTarget.value)}
                     />
                 </label>
 
-                <label>
+                <label className="form-label">
                     Szűrés cím alapján
-                    <input
+                    <input className="form-control"
                         type="text"
                         placeholder="Keresés..."
                         value={searchText}
@@ -142,16 +143,18 @@ export function TrainingHistory({ trainings, workouts, sports, countGoals, deadl
                     />
                 </label>
 
-                <button
-                    disabled={selectedCategory !== "all" && selectedId === null}
-                    onClick={filterTrainings}>
-                    Szűrés
-                </button>
+                <div className="trainingHistoryButtons">
+                    <button className="btn"
+                        disabled={selectedCategory !== "all" && selectedId === null}
+                        onClick={filterTrainings}>
+                        Szűrés
+                    </button>
 
-                <button
-                    onClick={resetFilters}>
-                    Szűrők törlése
-                </button>
+                    <button className="btn"
+                        onClick={resetFilters}>
+                        Szűrők törlése
+                    </button>
+                </div>
             </fieldset>
 
             {selectedCategory === "" && (

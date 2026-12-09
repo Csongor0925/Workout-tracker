@@ -3,6 +3,7 @@ import type { Sport } from "../App";
 import type { Workout } from "../App";
 import type { CountGoal } from "../App";
 import type { DeadlineGoal } from "../App";
+import './goalResult.css'
 
 export type GoalResultsProps = {
     goals: (CountGoal | DeadlineGoal)[];
@@ -39,7 +40,7 @@ export function GoalResult({ sports, workouts, goals }: GoalResultsProps) {
                 const weeklyNeeded = weeksLeft > 0 ? Math.ceil(remainingTrainings / weeksLeft) : 0;
 
                 return (
-                    <div key={goalKey}>
+                    <div key={goalKey} className=" card goalCard">
                         <h4>{index + 1}. találat</h4>
                         <p>Cím: {goal.title}</p>
                         <p>Sportág: {sport.name}</p>
@@ -47,7 +48,7 @@ export function GoalResult({ sports, workouts, goals }: GoalResultsProps) {
                         <p>Cél típusa: {isCountGoal ? "Gyakoriságalapú" : "Határidős"}</p>
                         <p>Státusz: {goal.status === "finished" ? "Teljesített" : "Folyamatban"}</p>
                         <p>Előrehaladás: {goal.progress} / {goal.targetCount}</p>
-                        <p>Teljesítés százaléka: {percentages[index]}%</p>
+                        <p>Rögzített edzések aránya a célhoz: {percentages[index]}%</p>
                         <p>Létrehozás dátuma: {goal.timeOfCreation.slice(0, 10)}</p>
                         <p>Megjegyzés: {goal.remark || "Nincs megjegyzés"}</p>
 

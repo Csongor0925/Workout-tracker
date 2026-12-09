@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Sport } from "../App";
 import type { Workout } from "../App";
 import { SportAndWorkoutSelector } from "./SportAndWorkoutSelector";
+import './goalsPanel.css'
 
 export type DeadlineGoalFormProps = {
     sports: Sport[];
@@ -46,9 +47,9 @@ export function DeadlineGoalForm({ sports, workouts, onAddDeadlineGoal }: Deadli
     return (
         <div className="deadlineGoalForm">
 
-            <label>
+            <label className="form-label">
                 A cél neve
-                <input
+                <input className="form-control"
                     type="text"
                     placeholder="A cél neve..."
                     value={title}
@@ -56,9 +57,9 @@ export function DeadlineGoalForm({ sports, workouts, onAddDeadlineGoal }: Deadli
                 />
             </label>
 
-            <label>
+            <label className="form-label">
                 Elérendő edzésmennyiség száma
-                <input
+                <input className="form-control"
                     type="number"
                     min="1"
                     step="1"
@@ -68,9 +69,9 @@ export function DeadlineGoalForm({ sports, workouts, onAddDeadlineGoal }: Deadli
                 />
             </label>
 
-            <label>
+            <label className="form-label">
                 A cél elérésének a határideje (a napja)
-                <input
+                <input className="form-control"
                     type="date"
                     value={deadline}
                     onChange={(event) => setDeadline(event.target.value)}
@@ -86,16 +87,16 @@ export function DeadlineGoalForm({ sports, workouts, onAddDeadlineGoal }: Deadli
                 onWorkoutChange={setSelectedWorkoutId}
             />
 
-            <label>
+            <label className="form-label">
                 A cél leírása (opcionális)
-                <textarea
+                <textarea className="form-control"
                     placeholder="Az edzés leírása..."
                     value={remark}
                     onChange={(event) => setRemark(event.target.value)}
                 />
             </label>
 
-            <button
+            <button className="btn"
                 disabled={title.trim().length === 0 || targetCount.trim().length === 0 || deadline.trim().length === 0 || !Number.isInteger(Number(targetCount)) || Number(targetCount) <= 0 || selectedSportId === null || selectedWorkoutId === null || deadline < getCurrentDate()}
                 onClick={handleAddDeadlineGoal}>
                 Az új cél hozzáadása a célokhoz

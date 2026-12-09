@@ -3,6 +3,7 @@ import type { Workout } from "../App";
 import type { CountGoal } from "../App";
 import type { DeadlineGoal } from "../App";
 import type { Training } from "../App";
+import './statistics.css'
 
 export type StatisticsProps = {
     sports: Sport[];
@@ -12,7 +13,7 @@ export type StatisticsProps = {
     deadlineGoals: DeadlineGoal[];
 }
 
-export function Statistics({sports, workouts, trainings, countGoals, deadlineGoals}: StatisticsProps) {
+export function Statistics({ sports, workouts, trainings, countGoals, deadlineGoals }: StatisticsProps) {
 
     const present = new Date();
     const completedTranings = trainings.filter(training => new Date(training.date) < present).length;
@@ -22,17 +23,52 @@ export function Statistics({sports, workouts, trainings, countGoals, deadlineGoa
 
     return (
         <div className="statistics">
-            <h1> Statisztikák és információk a rendszerben lévő dolgokról</h1>
+            <h1>Statisztikák és információk a rendszerben lévő dolgokról</h1>
 
-            <p>A rendszerben lévő sportok száma: {sports.length}</p>
-            <p>A rendszerben lévő edzéssablonok száma: {workouts.length}</p>
-            <p>A rendszerben lévő edzések száma: {trainings.length}</p>
-            <p>Ebből a teljestett edzések száma: {completedTranings}</p>
-            <p>A rendszerben lévő gyakoriság alapú célok száma: {countGoals.length}</p>
-            <p>A rendszerben lévő határidő alapú célok száma: {deadlineGoals.length}</p>
-            <p>Folyamatban lévő összes edzések száma: {goalsInProgress}</p>
-            <p>Már befejezett összes edzések száma: {goalsCompleted}</p>
-            <p>Összes edzéssel töltött mennyiség: {totalTrainingMinutes} perc</p>
+            <div className="card statisticsCard">
+                <h3>{sports.length}</h3>
+                <p>A rendszerben lévő sportok száma</p>
+            </div>
+
+            <div className="card statisticsCard">
+                <h3>{workouts.length}</h3>
+                <p>A rendszerben lévő edzéssablonok száma</p>
+            </div>
+
+            <div className="card statisticsCard">
+                <h3>{trainings.length}</h3>
+                <p>A rendszerben lévő edzések száma</p>
+            </div>
+
+            <div className="card statisticsCard">
+                <h3>{completedTranings}</h3>
+                <p>Teljesített edzések száma</p>
+            </div>
+
+            <div className="card statisticsCard">
+                <h3>{countGoals.length}</h3>
+                <p>Gyakoriság alapú célok száma</p>
+            </div>
+
+            <div className="card statisticsCard">
+                <h3>{deadlineGoals.length}</h3>
+                <p>Határidő alapú célok száma</p>
+            </div>
+
+            <div className="card statisticsCard">
+                <h3>{goalsInProgress}</h3>
+                <p>Folyamatban lévő célok száma</p>
+            </div>
+
+            <div className="card statisticsCard">
+                <h3>{goalsCompleted}</h3>
+                <p>Befejezett célok száma</p>
+            </div>
+
+            <div className="card statisticsCard">
+                <h3>{totalTrainingMinutes} perc</h3>
+                <p>Összes edzéssel töltött idő</p>
+            </div>
         </div>
     )
 }

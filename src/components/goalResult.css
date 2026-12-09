@@ -1,0 +1,68 @@
+.goalsList legend {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 30px;
+    float: none;
+    grid-column: 1 / -1;
+}
+
+.goalsList button:disabled {
+    background-color: red;
+    color: white;
+}
+
+.goalsList button:enabled {
+    background-color: green;
+    color: white;
+}
+
+.goalsList {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.goalsList h1,
+.goalsList legend {
+    text-align: center;
+}
+
+.goalsList fieldset {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.goalsList label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    white-space: nowrap;
+    gap: 10px;
+}
+
+.goalsList fieldset label {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.goalCard {
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background-color: white;
+    font-weight: normal;
+    width: 100%;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.goalResults h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}

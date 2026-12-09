@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Sport } from "../App";
 import type { Workout } from "../App";
 import { SportAndWorkoutSelector } from "./SportAndWorkoutSelector";
+import './goalsPanel.css'
 
 export type CountGoalFormProps = {
     sports: Sport[];
@@ -41,9 +42,9 @@ export function CountGoalForm({ sports, workouts, onAddCountGoal }: CountGoalFor
     return (
         <div className="countGoalForm">
 
-            <label>
+            <label className="form-label">
                 A cél neve
-                <input
+                <input className="form-control"
                     type="text"
                     placeholder="A cél neve..."
                     value={title}
@@ -51,9 +52,9 @@ export function CountGoalForm({ sports, workouts, onAddCountGoal }: CountGoalFor
                 />
             </label>
 
-            <label>
+            <label className="form-label">
                 Elérendő edzésmennyiség száma 
-                <input
+                <input className="form-control"
                     type="number"
                     min="1"
                     step="1"
@@ -63,9 +64,9 @@ export function CountGoalForm({ sports, workouts, onAddCountGoal }: CountGoalFor
                 />
             </label>
 
-            <label>
+            <label className="form-label">
                 Tervezett heti edzések száma (a rendszer feltételezi, hogy 1 edzés időtartama 60 perc)
-                <input
+                <input className="form-control"
                     type="number"
                     min="1"
                     step="1"
@@ -84,16 +85,16 @@ export function CountGoalForm({ sports, workouts, onAddCountGoal }: CountGoalFor
                 onWorkoutChange={setSelectedWorkoutId}
             />
 
-            <label>
+            <label className="form-label">
                 A cél leírása (opcionális)
-                <textarea
+                <textarea className="form-control"
                     placeholder="Az edzés leírása..."
                     value={remark}
                     onChange={(event) => setRemark(event.target.value)}
                 />
             </label>
 
-            <button
+            <button className="btn"
                 disabled={title.trim().length === 0 || targetCount.trim().length === 0 || weeklyCount.trim().length === 0 || !Number.isInteger(Number(targetCount)) || Number(targetCount) <=0 || !Number.isInteger(Number(weeklyCount)) || Number(weeklyCount) <= 0 || selectedSportId === null || selectedWorkoutId === null}
                 onClick={handleAddCountGoal}>
                 Az új cél hozzáadása a célokhoz

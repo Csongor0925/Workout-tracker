@@ -4,6 +4,7 @@ import type { Workout } from "../App";
 import type { Training } from "../App";
 import type { CountGoal } from "../App";
 import type { DeadlineGoal } from "../App";
+import './deletePanel.css'
 
 export type DeletePanelProps = {
     sports: Sport[];
@@ -11,7 +12,6 @@ export type DeletePanelProps = {
     trainings: Training[];
     countGoals: CountGoal[];
     deadlineGoals: DeadlineGoal[];
-
     onDeleteSport: (id: number) => void;
     onDeleteWorkout: (id: number) => void;
     onDeleteTraining: (id: number) => void;
@@ -58,131 +58,136 @@ export function DeletePanel({ sports, workouts, trainings, countGoals, deadlineG
     }
 
     return (
-        <div className="deletePanel">
-            <h2>Válaszd ki, hogy mit szeretnél törölni</h2>
+        <>
+            <h1 className="deleteHeader">Kiválasztott elem törlése</h1>
+            <div className="deletePanel">
 
-            <label>
-                Sportág törlése
-                <input
-                    type="radio"
-                    name="deletedType"
-                    value="sport"
-                    checked={selectedType === "sport"}
-                    onChange={(event) => {
-                        setSelectedType(event.target.value);
-                        setSelectedId(null);
-                    }} />
-            </label>
+                <label className="form-label">
+                    Sportág törlése
+                    <input className="form-check-input"
+                        type="radio"
+                        name="deletedType"
+                        value="sport"
+                        checked={selectedType === "sport"}
+                        onChange={(event) => {
+                            setSelectedType(event.target.value);
+                            setSelectedId(null);
+                        }} />
+                </label>
 
-            <label>
-                Edzéssablon törlése
-                <input
-                    type="radio"
-                    name="deletedType"
-                    value="workout"
-                    checked={selectedType === "workout"}
-                    onChange={(event) => {
-                        setSelectedType(event.target.value);
-                        setSelectedId(null);
-                    }} />
-            </label>
+                <label className="form-label">
+                    Edzéssablon törlése
+                    <input className="form-check-input"
+                        type="radio"
+                        name="deletedType"
+                        value="workout"
+                        checked={selectedType === "workout"}
+                        onChange={(event) => {
+                            setSelectedType(event.target.value);
+                            setSelectedId(null);
+                        }} />
+                </label>
 
-            <label>
-                Edzés törlése
-                <input
-                    type="radio"
-                    name="deletedType"
-                    value="training"
-                    checked={selectedType === "training"}
-                    onChange={(event) => {
-                        setSelectedType(event.target.value);
-                        setSelectedId(null);
-                    }} />
-            </label>
+                <label className="form-label">
+                    Edzés törlése
+                    <input className="form-check-input"
+                        type="radio"
+                        name="deletedType"
+                        value="training"
+                        checked={selectedType === "training"}
+                        onChange={(event) => {
+                            setSelectedType(event.target.value);
+                            setSelectedId(null);
+                        }} />
+                </label>
 
-            <label>
-                Gyakoriság alapú cél törlése
-                <input
-                    type="radio"
-                    name="deletedType"
-                    value="countGoal"
-                    checked={selectedType === "countGoal"}
-                    onChange={(event) => {
-                        setSelectedType(event.target.value);
-                        setSelectedId(null);
-                    }}
-                />
-            </label>
+                <label className="form-label">
+                    Gyakoriság alapú cél törlése
+                    <input className="form-check-input"
+                        type="radio"
+                        name="deletedType"
+                        value="countGoal"
+                        checked={selectedType === "countGoal"}
+                        onChange={(event) => {
+                            setSelectedType(event.target.value);
+                            setSelectedId(null);
+                        }}
+                    />
+                </label>
 
-            <label>
-                Határidő alapú cél törlése
-                <input
-                    type="radio"
-                    name="deletedType"
-                    value="deadlineGoal"
-                    checked={selectedType === "deadlineGoal"}
-                    onChange={(event) => {
-                        setSelectedType(event.target.value);
-                        setSelectedId(null);
-                    }}
-                />
-            </label>
+                <label className="form-label">
+                    Határidő alapú cél törlése
+                    <input className="form-check-input"
+                        type="radio"
+                        name="deletedType"
+                        value="deadlineGoal"
+                        checked={selectedType === "deadlineGoal"}
+                        onChange={(event) => {
+                            setSelectedType(event.target.value);
+                            setSelectedId(null);
+                        }}
+                    />
+                </label>
 
-            <select
-                value={selectedId ?? ""}
-                onChange={(event) => {
-                    setSelectedId(event.target.value === "" ? null : Number(event.target.value));
-                }}
-            >
-                <option value="">Válassz egy elemet!</option>
+                <label className="form-label">
+                    Kijelölt elem törlése
+                    <select className="form-select"
+                        value={selectedId ?? ""}
+                        onChange={(event) => {
+                            setSelectedId(event.target.value === "" ? null : Number(event.target.value));
+                        }}
+                    >
+                        <option value="">Válassz egy elemet!</option>
 
-                {selectedType === "sport" &&
-                    sports.map(sport => (
-                        <option key={sport.id} value={sport.id}>
-                            {sport.name}
-                        </option>
-                    ))
-                }
+                        {selectedType === "sport" &&
+                            sports.map(sport => (
+                                <option key={sport.id} value={sport.id}>
+                                    {sport.name}
+                                </option>
+                            ))
+                        }
 
-                {selectedType === "workout" &&
-                    workouts.map(workout => (
-                        <option key={workout.id} value={workout.id}>
-                            {workout.name}
-                        </option>
-                    ))
-                }
+                        {selectedType === "workout" &&
+                            workouts.map(workout => (
+                                <option key={workout.id} value={workout.id}>
+                                    {workout.name}
+                                </option>
+                            ))
+                        }
 
-                {selectedType === "training" &&
-                    trainings.map(training => (
-                        <option key={training.id} value={training.id}>
-                            {training.date} - {training.title}
-                        </option>
-                    ))
-                }
+                        {selectedType === "training" &&
+                            trainings.map(training => (
+                                <option key={training.id} value={training.id}>
+                                    {training.date} - {training.title}
+                                </option>
+                            ))
+                        }
 
-                {selectedType === "countGoal" &&
-                    countGoals.map(goal => (
-                        <option key={goal.id} value={goal.id}>
-                            {goal.title}
-                        </option>
-                    ))
-                }
+                        {selectedType === "countGoal" &&
+                            countGoals.map(goal => (
+                                <option key={goal.id} value={goal.id}>
+                                    {goal.title}
+                                </option>
+                            ))
+                        }
 
-                {selectedType === "deadlineGoal" &&
-                    deadlineGoals.map(goal => (
-                        <option key={goal.id} value={goal.id}>
-                            {goal.title}
-                        </option>
-                    ))
-                }
+                        {selectedType === "deadlineGoal" &&
+                            deadlineGoals.map(goal => (
+                                <option key={goal.id} value={goal.id}>
+                                    {goal.title}
+                                </option>
+                            ))
+                        }
 
-            </select>
+                    </select>
+                </label>
 
-            <button
-                disabled={selectedId === null}
-                onClick={handleDelete}>
-                Törlés
-            </button>
-        </div>
+                <button className="btn"
+                    disabled={selectedId === null}
+                    onClick={handleDelete}>
+                    Törlés
+                </button>
+            </div>
+        </>
     )
 }

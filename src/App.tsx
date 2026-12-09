@@ -132,6 +132,40 @@ export function App() {
         alert("Az edzéssablon hozzáadása a rendszerhez sikeresen megtörtént!");
     }
 
+    function addCountGoal(workoutId: number, title: string, targetCount: number, weeklyCount: number, remark?: string) {
+        const newCountGoal: CountGoal = {
+            id: Math.max(0, ...countGoals.map(countGoal => countGoal.id)) + 1,
+            workoutId: workoutId,
+            title: title,
+            remark: remark,
+            progress: 0,
+            status: "inProgress",
+            timeOfCreation: new Date().toISOString(),
+            targetCount: targetCount,
+            weeklyCount: weeklyCount,
+        }
+
+        setCountGoals([...countGoals, newCountGoal]);
+        alert("Az új cél hozzáadása a rendszerhez sikeresen megtörtént");
+    }
+
+    function addDeadlineGoal(workoutId: number, title: string, targetCount: number, deadline: string, remark?: string) {
+        const newDeadlineGoal: DeadlineGoal = {
+            id: Math.max(0, ...deadlineGoals.map(deadlineGoal => deadlineGoal.id)) + 1,
+            workoutId: workoutId,
+            title: title,
+            progress: 0,
+            status: "inProgress",
+            remark: remark,
+            timeOfCreation: new Date().toISOString(),
+            targetCount: targetCount,
+            deadline: deadline
+        }
+
+        setDeadlineGoals([...deadlineGoals, newDeadlineGoal]);
+        alert("Az új cél hozzáadása a rendszerhez sikeresen megtörtént");
+    }
+
     function addTraining(date: string, duration: number, workoutId: number, title: string, goalId: number, goalType: string, description?: string) {
         const newTraining: Training = {
             id: Math.max(0, ...trainings.map(training => training.id)) + 1,
@@ -198,40 +232,6 @@ export function App() {
 
         setTrainings([...trainings, newTraining]);
         alert("Az edzés hozzáadása a rendszerhez sikeresen megtörtént!");
-    }
-
-    function addCountGoal(workoutId: number, title: string, targetCount: number, weeklyCount: number, remark?: string) {
-        const newCountGoal: CountGoal = {
-            id: Math.max(0, ...countGoals.map(countGoal => countGoal.id)) + 1,
-            workoutId: workoutId,
-            title: title,
-            remark: remark,
-            progress: 0,
-            status: "inProgress",
-            timeOfCreation: new Date().toISOString(),
-            targetCount: targetCount,
-            weeklyCount: weeklyCount,
-        }
-
-        setCountGoals([...countGoals, newCountGoal]);
-        alert("Az új cél hozzáadása a rendszerhez sikeresen megtörtént");
-    }
-
-    function addDeadlineGoal(workoutId: number, title: string, targetCount: number, deadline: string, remark?: string) {
-        const newDeadlineGoal: DeadlineGoal = {
-            id: Math.max(0, ...deadlineGoals.map(deadlineGoal => deadlineGoal.id)) + 1,
-            workoutId: workoutId,
-            title: title,
-            progress: 0,
-            status: "inProgress",
-            remark: remark,
-            timeOfCreation: new Date().toISOString(),
-            targetCount: targetCount,
-            deadline: deadline
-        }
-
-        setDeadlineGoals([...deadlineGoals, newDeadlineGoal]);
-        alert("Az új cél hozzáadása a rendszerhez sikeresen megtörtént");
     }
 
     function deleteSports(sportId: number) {
@@ -379,7 +379,7 @@ export function App() {
                         onAddDeadlineGoal={addDeadlineGoal}
                     />
 
-                    <button
+                    <button className='btn btn-secondary'
                         onClick={() => setPage("goalsList")}>
                         Célok megtekintése
                     </button>
