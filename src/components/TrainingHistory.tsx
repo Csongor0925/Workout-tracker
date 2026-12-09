@@ -7,15 +7,26 @@ import type { DeadlineGoal } from "../App";
 import { TrainingResults } from "./TrainingResults";
 import './trainingHistory.css'
 
+
+/**
+ * A SportForm komponens számára átadandó tulajdonságokat definiálja.
+ */
 export type TrainingHistoryProps = {
     trainings: Training[];
     workouts: Workout[];
     sports: Sport[];
     countGoals: CountGoal[];
     deadlineGoals: DeadlineGoal[];
-
 }
 
+/**
+ * Új sportág hozzáadására szolgáló űrlapot jelenít meg.
+ * Lehetővé teszi egy új sportág nevének megadását, valamint
+ * a rendszerben már szereplő sportágak megtekintését.
+ *
+ * @param sport - A rendszerben jelenleg tárolt sportágak listája.
+ * @param onAddSport - Az új sportág hozzáadását végző callbackfüggvény.
+ */
 export function TrainingHistory({ trainings, workouts, sports, countGoals, deadlineGoals }: TrainingHistoryProps) {
     const [selectedCategory, setSelectedCategory] = useState("");
     const [selectedDate, setSelectedDate] = useState("");
@@ -24,6 +35,12 @@ export function TrainingHistory({ trainings, workouts, sports, countGoals, deadl
     const [filteredTrainings, setFilteredTrainings] = useState<Training[]>(trainings);
     const [hasSearched, setHasSearched] = useState(false);
 
+
+    /**
+     * Ellenőrzi a megadott sportág nevét, majd megfelelő érték
+     * esetén továbbítja azt a szülőkomponensnek.
+     * A hozzáadás kezdeményezése után kiüríti a beviteli mezőt.
+     */
     function handleFilterTrainings() {
         let results: Training[] = [];
 

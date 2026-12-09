@@ -270,6 +270,32 @@ export function App() {
         alert("Az edzéssablon sikeresen törölve lett!");
     }
 
+    function deleteCountGoals(countGoalId: number) {
+        const hasTraining = trainings.some(training =>
+            training.goalId === countGoalId && training.goalType === "count");
+
+        if (hasTraining) {
+            alert("A célt nem lehet törölni, mert tartozik hozzá edzés");
+            return
+        }
+
+        setCountGoals(countGoals.filter(countGoal => countGoal.id !== countGoalId));
+        alert("A cél törlése sikeresen megtörtént")
+    }
+
+    function deleteDeadlineGoals(deadlineGoalId: number) {
+        const hasTraining = trainings.some(training =>
+            training.goalId === deadlineGoalId && training.goalType === "deadline");
+
+        if (hasTraining) {
+            alert("A célt nem lehet törölni, mert tartozik hozzá edzés");
+            return
+        }
+
+        setDeadlineGoals(deadlineGoals.filter(deadlineGoal => deadlineGoal.id !== deadlineGoalId));
+        alert("A cél törlése sikeresen megtörtént")
+    }
+
     function deleteTrainings(trainingId: number) {
         const deletedTraining = trainings.find(training => training.id === trainingId);
 
@@ -301,33 +327,6 @@ export function App() {
         setTrainings(trainings.filter(training => training.id !== trainingId));
         alert("Az edzés sikeresen törölve lett!");
     }
-
-    function deleteCountGoals(countGoalId: number) {
-        const hasTraining = trainings.some(training =>
-            training.goalId === countGoalId && training.goalType === "count");
-
-        if (hasTraining) {
-            alert("A célt nem lehet törölni, mert tartozik hozzá edzés");
-            return
-        }
-
-        setCountGoals(countGoals.filter(countGoal => countGoal.id !== countGoalId));
-        alert("A cél törlése sikeresen megtörtént")
-    }
-
-    function deleteDeadlineGoals(deadlineGoalId: number) {
-        const hasTraining = trainings.some(training =>
-            training.goalId === deadlineGoalId && training.goalType === "deadline");
-
-        if (hasTraining) {
-            alert("A célt nem lehet törölni, mert tartozik hozzá edzés");
-            return
-        }
-
-        setDeadlineGoals(deadlineGoals.filter(deadlineGoal => deadlineGoal.id !== deadlineGoalId));
-        alert("A cél törlése sikeresen megtörtént")
-    }
-
 
     return (
         <>
