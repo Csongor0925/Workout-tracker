@@ -45,7 +45,7 @@ export function GoalResult({ sports, workouts, goals }: GoalResultsProps) {
                         <p>Cím: {goal.title}</p>
                         <p>Sportág: {sport.name}</p>
                         <p>Edzéssablon: {workout.name}</p>
-                        <p>Cél típusa: {isCountGoal ? "Gyakoriságalapú" : "Határidős"}</p>
+                        <p>Cél típusa: {isCountGoal ? "Gyakoriságalapú" : "Határidő alapú"}</p>
                         <p>Státusz: {goal.status === "finished" ? "Teljesített" : "Folyamatban"}</p>
                         <p>Előrehaladás: {goal.progress} / {goal.targetCount}</p>
                         <p>Rögzített edzések aránya a célhoz: {percentages[index]}%</p>
@@ -55,14 +55,14 @@ export function GoalResult({ sports, workouts, goals }: GoalResultsProps) {
                         {isCountGoal && (
                             <div>
                                 <p>Tervezett heti edzésszám: {goal.weeklyCount}</p>
-                                <p>Hátralévő hetek száma: {remainingTrainings === 0 ? "Cél teljesítve" : weeksNeeded}</p>
+                                <p className="targetField">Hátralévő hetek száma: {remainingTrainings === 0 ? "Cél teljesítve" : weeksNeeded}</p>
                             </div>
                         )}
 
                         {"deadline" in goal && (
                             <div>
                                 <p>Határidő: {goal.deadline}</p>
-                                <p>Szükséges heti edzésszám: {remainingTrainings === 0 ? "Cél teljesítve" : weeksLeft <= 0 ? "A határidő lejárt" : weeklyNeeded}</p>
+                                <p className="targetField">Szükséges heti edzésszám: {remainingTrainings === 0 ? "Cél teljesítve" : weeksLeft <= 0 ? "A határidő lejárt" : weeklyNeeded}</p>
                             </div>
                         )}
                     </div>

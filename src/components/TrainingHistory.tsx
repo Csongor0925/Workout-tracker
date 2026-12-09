@@ -24,7 +24,7 @@ export function TrainingHistory({ trainings, workouts, sports, countGoals, deadl
     const [filteredTrainings, setFilteredTrainings] = useState<Training[]>(trainings);
     const [hasSearched, setHasSearched] = useState(false);
 
-    function filterTrainings() {
+    function handleFilterTrainings() {
         let results: Training[] = [];
 
         if (selectedCategory === "all") {
@@ -99,9 +99,10 @@ export function TrainingHistory({ trainings, workouts, sports, countGoals, deadl
                         Szűrési érték kiválasztása
                         <select className="form-select"
                             value={selectedId ?? ""}
-                            onChange={(event) => setSelectedId(
-                                event.target.value === "" ? null : Number(event.currentTarget.value)
-                            )}
+                            onChange={(event) => { 
+                                setSelectedId(event.target.value === "" ? null : Number(event.currentTarget.value));
+                                setHasSearched(false);
+                            }}
                         >
                             <option value="">Válassz egy elemet</option>
 
@@ -146,7 +147,7 @@ export function TrainingHistory({ trainings, workouts, sports, countGoals, deadl
                 <div className="trainingHistoryButtons">
                     <button className="btn"
                         disabled={selectedCategory !== "all" && selectedId === null}
-                        onClick={filterTrainings}>
+                        onClick={handleFilterTrainings}>
                         Szűrés
                     </button>
 

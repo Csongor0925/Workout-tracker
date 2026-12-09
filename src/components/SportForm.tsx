@@ -30,7 +30,6 @@ export function SportForm({ sport, onAddSport }: SportFormProps) {
                     A hozzáadandó sport neve:
                     <input className="form-control"
                         type="text"
-                        title="Az új sportágnak egyedinek kell lennie"
                         placeholder="Sportág neve"
                         value={name}
                         onChange={(event) => setName(event.currentTarget.value)}

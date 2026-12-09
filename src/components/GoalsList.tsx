@@ -22,7 +22,7 @@ export function GoalsList({ sports, workouts, countGoals, deadlineGoals }: Goals
     const allGoals = [...countGoals, ...deadlineGoals];
     const [filteredGoals, setFilteredGoals] = useState<(CountGoal | DeadlineGoal)[]>(allGoals);
 
-    function filterGoals() {
+    function handleFilterGoals() {
         let results: (CountGoal | DeadlineGoal)[] = [];
 
         if (selectedCategory === "all") {
@@ -91,7 +91,10 @@ export function GoalsList({ sports, workouts, countGoals, deadlineGoals }: Goals
                     Státusz kiválasztása
                     <select className="form-select"
                         value={selectedStatus}
-                        onChange={(event) => setSelectedStatus(event.target.value)}
+                        onChange={(event) => {
+                            setSelectedStatus(event.target.value);
+                            setHasSearched(false);
+                        }}
                     >
                         <option value="">Válassz egy státuszt</option>
                         <option value="inProgress">Folyamatban</option>
@@ -120,7 +123,7 @@ export function GoalsList({ sports, workouts, countGoals, deadlineGoals }: Goals
 
                 <button className="btn"
                     disabled={selectedCategory === ""}
-                    onClick={filterGoals}>
+                    onClick={handleFilterGoals}>
                     Szűrés
                 </button>
 

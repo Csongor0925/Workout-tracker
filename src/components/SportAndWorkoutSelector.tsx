@@ -29,7 +29,7 @@ export function SportAndWorkoutSelector({ sports, workouts, selectedSportId, sel
                 >
                     <option value="">Válassz sportágat</option>
 
-                    {sports.map((sport) => (
+                    {sports.map(sport => (
                         <option key={sport.id} value={sport.id}>
                             {sport.name}
                         </option>
@@ -47,7 +47,7 @@ export function SportAndWorkoutSelector({ sports, workouts, selectedSportId, sel
                 >
                     <option value="">Válassz edzéssablont</option>
 
-                    {filteredWorkouts.map((workout) => (
+                    {filteredWorkouts.map(workout => (
                         <option key={workout.id} value={workout.id}>
                             {workout.name}
                         </option>

@@ -66,3 +66,7 @@
     text-align: center;
     margin-bottom: 20px;
 }
+
+.targetField {
+    font-weight: bold;
+}

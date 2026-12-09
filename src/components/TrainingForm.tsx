@@ -25,6 +25,12 @@ export function TrainingForm({ sports, workouts, countGoals, deadlineGoals, onAd
     const [selectedGoalId, setSelectedGoalId] = useState<number | null>(null);
 
 
+    function getCurrentDateTime() {
+        const now = new Date();
+        const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+        return localDate.toISOString().slice(0, 16);
+    }
+
     let filteredGoals: (CountGoal | DeadlineGoal)[] = [];
 
     if (selectedGoalType === "count") {
@@ -37,12 +43,6 @@ export function TrainingForm({ sports, workouts, countGoals, deadlineGoals, onAd
         filteredGoals = deadlineGoals.filter(deadlineGoal =>
             deadlineGoal.workoutId === selectedWorkoutId
         );
-    }
-
-    function getCurrentDateTime() {
-        const now = new Date();
-        const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
-        return localDate.toISOString().slice(0, 16);
     }
 
     function handleAddTraining() {

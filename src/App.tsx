@@ -22,17 +22,6 @@ export type Workout = {
     sportId: number;
 }
 
-export type Training = {
-    id: number;
-    date: string;
-    duration: number;
-    workoutId: number;
-    title: string;
-    goalId: number;
-    goalType: string;
-    description?: string;
-}
-
 export type Goal = {
     id: number;
     workoutId: number;
@@ -53,6 +42,17 @@ export type DeadlineGoal = Goal & {
     deadline: string;
 }
 
+export type Training = {
+    id: number;
+    date: string;
+    duration: number;
+    workoutId: number;
+    title: string;
+    goalId: number;
+    goalType: string;
+    description?: string;
+}
+
 export function App() {
     const [sports, setSports] = useState<Sport[]>(() => {
         const savedSports = localStorage.getItem("sports");
@@ -64,11 +64,6 @@ export function App() {
         return savedWorkouts ? JSON.parse(savedWorkouts) : [];
     });
 
-    const [trainings, setTrainings] = useState<Training[]>(() => {
-        const savedTrainings = localStorage.getItem("trainings");
-        return savedTrainings ? JSON.parse(savedTrainings) : [];
-    });
-
     const [countGoals, setCountGoals] = useState<CountGoal[]>(() => {
         const savedCountGoals = localStorage.getItem("countGoals");
         return savedCountGoals ? JSON.parse(savedCountGoals) : [];
@@ -77,6 +72,11 @@ export function App() {
     const [deadlineGoals, setDeadlineGoals] = useState<DeadlineGoal[]>(() => {
         const savedDeadlineGoals = localStorage.getItem("deadlineGoals");
         return savedDeadlineGoals ? JSON.parse(savedDeadlineGoals) : [];
+    });
+
+     const [trainings, setTrainings] = useState<Training[]>(() => {
+        const savedTrainings = localStorage.getItem("trainings");
+        return savedTrainings ? JSON.parse(savedTrainings) : [];
     });
 
     const [page, setPage] = useState("home");
@@ -90,16 +90,16 @@ export function App() {
     }, [workouts]);
 
     useEffect(() => {
-        localStorage.setItem("trainings", JSON.stringify(trainings));
-    }, [trainings]);
-
-    useEffect(() => {
         localStorage.setItem("countGoals", JSON.stringify(countGoals));
     }, [countGoals]);
 
     useEffect(() => {
         localStorage.setItem("deadlineGoals", JSON.stringify(deadlineGoals));
     }, [deadlineGoals]);
+
+    useEffect(() => {
+        localStorage.setItem("trainings", JSON.stringify(trainings));
+    }, [trainings]);
 
     function addSport(name: string) {
         const newSport: Sport = {
@@ -119,12 +119,12 @@ export function App() {
     function addWorkout(sportId: number, name: string) {
         const newWorkout: Workout = {
             id: Math.max(0, ...workouts.map(workout => workout.id)) + 1,
+            sportId: sportId,
             name: name,
-            sportId: sportId
         }
 
         if (workouts.some(workout => workout.name.toLowerCase() === newWorkout.name.toLowerCase() && workout.sportId === sportId)) {
-            alert("Ez az edzés már létezik a kiválasztott sportágban!");
+            alert("Ez az edzéssablon már létezik a kiválasztott sportágban!");
             return;
         }
 
@@ -145,6 +145,11 @@ export function App() {
             weeklyCount: weeklyCount,
         }
 
+        if (countGoals.some(countGoal => countGoal.title.toLowerCase() === newCountGoal.title.toLowerCase() && countGoal.workoutId === newCountGoal.workoutId)) {
+            alert("Ez a cél már létezik!");
+            return;
+        }
+
         setCountGoals([...countGoals, newCountGoal]);
         alert("Az új cél hozzáadása a rendszerhez sikeresen megtörtént");
     }
@@ -160,6 +165,11 @@ export function App() {
             timeOfCreation: new Date().toISOString(),
             targetCount: targetCount,
             deadline: deadline
+        }
+
+         if (deadlineGoals.some(deadlineGoal => deadlineGoal.title.toLowerCase() === newDeadlineGoal.title.toLowerCase() && deadlineGoal.workoutId === newDeadlineGoal.workoutId)) {
+            alert("Ez a cél már létezik!");
+            return;
         }
 
         setDeadlineGoals([...deadlineGoals, newDeadlineGoal]);
