@@ -106,6 +106,8 @@ export function GoalsList({ sports, workouts, countGoals, deadlineGoals }: Goals
                         onChange={(event) => {
                             setSelectedCategory(event.target.value);
                             setSelectedStatus("");
+                            setSearchText("");
+                            setSelectedDate("");
                             setHasSearched(false);
                         }}
                     >

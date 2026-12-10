@@ -1,12 +1,30 @@
 import './menu.css'
 
+
+/**
+ * A Menu komponens számára átadandó tulajdonságokat definiálja.
+ * Tartalmazza az oldalak közötti navigációt kezelő callback függvényt.
+ */
 export type MenuProps = {
     onPageChange: (pageName: string) => void;
 }
 
 
+/**
+ * Megjeleníti az alkalmazás főmenüjét és navigációs gombjait.
+ * A kiválasztott menüpont alapján kezdeményezi az oldalváltást.
+ *
+ * @param onPageChange - Az aktuális oldal módosítását kezelő callback függvény.
+ */
 export function Menu({ onPageChange }: MenuProps) {
 
+
+     /**
+     * A kiválasztott oldal azonosítóját továbbítja
+     * az oldalváltást kezelő callback függvénynek.
+     *
+     * @param pageName - A megjelenítendő oldal azonosítója.
+     */
     function handlePageChange(pageName: string) {
         onPageChange(pageName);
     }

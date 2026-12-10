@@ -114,6 +114,8 @@ export function TrainingHistory({ trainings, workouts, sports, countGoals, deadl
                             setSelectedCategory(event.currentTarget.value);
                             setSelectedId(null);
                             setHasSearched(false);
+                            setSearchText("");
+                            setSelectedDate("");
                             setFilteredTrainings(trainings);
                         }}
                     >
