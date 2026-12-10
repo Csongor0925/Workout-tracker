@@ -4,12 +4,28 @@ import type { Workout } from "../App";
 import { SportAndWorkoutSelector } from "./SportAndWorkoutSelector";
 import './goalsPanel.css'
 
+
+/**
+ * A CountGoalForm komponens számára átadandó tulajdonságokat definiálja.
+ * Tartalmazza a választható sportágakat és edzéssablonokat,
+ * valamint a gyakoriság alapú cél hozzáadását kezelő callback függvényt.
+ */
 export type CountGoalFormProps = {
     sports: Sport[];
     workouts: Workout[];
     onAddCountGoal: (workoutId: number, title: string, targetCount: number, weeklyCount: number, remark?: string,) => void;
 }
 
+
+/**
+ * Megjeleníti a gyakoriság alapú cél létrehozására szolgáló űrlapot.
+ * Kezeli a cél adatainak megadását, a sportág és az edzéssablon
+ * kiválasztását, valamint az adatok továbbítását a callback függvénynek.
+ *
+ * @param sports - A rendszerben tárolt sportágak listája.
+ * @param workouts - A rendszerben tárolt edzéssablonok listája.
+ * @param onAddCountGoal - Az új gyakoriság alapú cél hozzáadását kezelő callback függvény.
+ */
 export function CountGoalForm({ sports, workouts, onAddCountGoal }: CountGoalFormProps) {
     const [selectedWorkoutId, setSelectedWorkoutId] = useState<number | null>(null);
     const [selectedSportId, setSelectedSportId] = useState<number | null>(null);
@@ -19,6 +35,12 @@ export function CountGoalForm({ sports, workouts, onAddCountGoal }: CountGoalFor
     const [remark, setRemark] = useState("");
 
 
+     /**
+     * Ellenőrzi a sportág és az edzéssablon kiválasztását,
+     * majd továbbítja a megtisztított és átalakított adatokat
+     * a cél hozzáadását kezelő callback függvénynek.
+     * Ezt követően alaphelyzetbe állítja az űrlap mezőit.
+     */
     function handleAddCountGoal() {
         const cleanTitle = title.trim();
         const cleanTargetCount = targetCount.trim();

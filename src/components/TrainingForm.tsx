@@ -6,6 +6,12 @@ import type { DeadlineGoal } from "../App";
 import { SportAndWorkoutSelector } from "./SportAndWorkoutSelector";
 import './trainingForm.css'
 
+
+/**
+ * A TrainingForm komponens számára átadandó tulajdonságokat definiálja.
+ * Tartalmazza a sportágak, edzéssablonok és célok listáit,
+ * valamint az új edzés hozzáadását kezelő callback függvényt.
+ */
 export type TrainingFormProps = {
     sports: Sport[];
     workouts: Workout[];
@@ -14,6 +20,19 @@ export type TrainingFormProps = {
     onAddTraining: (date: string, duration: number, workoutId: number, title: string, goalId: number, goalType: string, description?: string) => void;
 }
 
+
+/**
+ * Megjeleníti az új edzés rögzítésére szolgáló űrlapot.
+ * Kezeli az edzés adatainak megadását, a sportág, az edzéssablon
+ * és a hozzá tartozó cél kiválasztását.
+ * Az adatokat a hozzáadást kezelő callback függvénynek továbbítja.
+ *
+ * @param sports - A rendszerben tárolt sportágak listája.
+ * @param workouts - A rendszerben tárolt edzéssablonok listája.
+ * @param countGoals - A gyakoriság alapú célok listája.
+ * @param deadlineGoals - A határidő alapú célok listája.
+ * @param onAddTraining - Az új edzés hozzáadását kezelő callback függvény.
+ */
 export function TrainingForm({ sports, workouts, countGoals, deadlineGoals, onAddTraining }: TrainingFormProps) {
     const [date, setDate] = useState("");
     const [duration, setDuration] = useState("");
@@ -25,12 +44,19 @@ export function TrainingForm({ sports, workouts, countGoals, deadlineGoals, onAd
     const [selectedGoalId, setSelectedGoalId] = useState<number | null>(null);
 
 
+    /**
+     * Meghatározza az aktuális helyi dátumot és időpontot
+     * a datetime-local mező által használt formátumban.
+     *
+     * @returns Az aktuális helyi dátum és időpont YYYY-MM-DDTHH:mm formátumban.
+     */
     function getCurrentDateTime() {
         const now = new Date();
         const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
         return localDate.toISOString().slice(0, 16);
     }
 
+    // Csak a kiválasztott edzéssablonhoz és céltípushoz tartozó célok meghatározása
     let filteredGoals: (CountGoal | DeadlineGoal)[] = [];
 
     if (selectedGoalType === "count") {
@@ -45,6 +71,12 @@ export function TrainingForm({ sports, workouts, countGoals, deadlineGoals, onAd
         );
     }
 
+
+     /**
+     * Ellenőrzi a szükséges kiválasztásokat és az edzés időpontját.
+     * Érvényes adatok esetén meghívja az edzés hozzáadását kezelő
+     * callback függvényt, majd alaphelyzetbe állítja az űrlap mezőit.
+     */
     function handleAddTraining() {
         const cleanDate = date.trim();
         const cleanTitle = title.trim();

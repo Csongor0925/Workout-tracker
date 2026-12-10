@@ -3,14 +3,32 @@ import type { Sport } from "../App"
 import './sportForm.css'
 
 
+/**
+ * A SportForm komponens számára átadandó tulajdonságokat definiálja.
+ */
 export type SportFormProps = {
     sport: Sport[];
     onAddSport: (name: string) => void;
 }
 
+
+/**
+ * Új sportág hozzáadására szolgáló űrlapot jelenít meg.
+ * Lehetővé teszi egy új sportág nevének megadását, valamint
+ * a rendszerben már szereplő sportágak megtekintését.
+ *
+ * @param sport - A rendszerben jelenleg tárolt sportágak listája.
+ * @param onAddSport - Az új sportág hozzáadását végző callbackfüggvény.
+ */
 export function SportForm({ sport, onAddSport }: SportFormProps) {
     const [name, setName] = useState("");
 
+
+     /**
+     * Ellenőrzi a megadott sportág nevét, majd megfelelő érték
+     * esetén továbbítja azt a szülőkomponensnek.
+     * A hozzáadás kezdeményezése után kiüríti a beviteli mezőt.
+     */
     function handleAddSport() {
         const cleanName = name.trim();
         if (cleanName.length === 0) {

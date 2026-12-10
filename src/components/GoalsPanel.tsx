@@ -7,6 +7,12 @@ import { CountGoalForm } from "./CountGoalForm";
 import { DeadlineGoalForm } from "./DeadlineGoalForm";
 import './goalsPanel.css'
 
+
+/**
+ * A GoalsPanel komponens számára átadandó tulajdonságokat definiálja.
+ * Tartalmazza a sportágak, edzéssablonok és célok listáit,
+ * valamint a kétféle cél hozzáadását kezelő callback függvényeket.
+ */
 export type GoalsPanelProps = {
     sports: Sport[];
     workouts: Workout[];
@@ -16,6 +22,20 @@ export type GoalsPanelProps = {
     onAddDeadlineGoal: (workoutId: number, title: string, targetCount: number, deadline: string, remark?: string) => void;
 }
 
+/**
+ * Megjeleníti az új célok létrehozására szolgáló felületet.
+ * Lehetővé teszi a gyakoriság alapú és a határidő alapú célok közötti
+ * választást, valamint a megfelelő cél létrehozására szolgáló
+ * űrlap megjelenítését.
+ * Emellett felsorolja a rendszerben már szereplő célokat.
+ *
+ * @param sports - A rendszerben tárolt sportágak listája.
+ * @param workouts - A rendszerben tárolt edzéssablonok listája.
+ * @param countGoals - A gyakoriság alapú célok listája.
+ * @param deadlineGoals - A határidős célok listája.
+ * @param onAddCountGoal - A gyakoriság alapú célok hozzáadását kezelő callback függvény.
+ * @param onAddDeadlineGoal - A határidő alapú célok hozzáadását kezelő callback függvény.
+ */
 export function GoalsPanel({ sports, workouts, countGoals, deadlineGoals, onAddCountGoal, onAddDeadlineGoal }: GoalsPanelProps) {
     const [selectedGoalType, setSelectedGoalType] = useState("count");
 
@@ -26,7 +46,7 @@ export function GoalsPanel({ sports, workouts, countGoals, deadlineGoals, onAddC
             
             <label className="form-label">
                 Darabszám cél. A megadott heti edzésszám alapján kiszámítja, hogy pontosan hány hét van hátra a meghatározott cél eléréséig
-                <input form-check-input
+                <input className="form-check-input"
                     type="radio"
                     name="goalType"
                     value="count"
@@ -37,7 +57,7 @@ export function GoalsPanel({ sports, workouts, countGoals, deadlineGoals, onAddC
 
             <label className="form-label">
                 Határidős cél. A megadott határidő alapján kiszámítja, hogy pontosan heti hány edzésre van szükség a kijelölt cél eléréséhez
-                <input form-check-input
+                <input className="form-check-input"
                     type="radio"
                     name="goalType"
                     value="deadline"

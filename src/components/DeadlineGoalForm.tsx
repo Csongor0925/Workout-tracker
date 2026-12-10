@@ -4,12 +4,28 @@ import type { Workout } from "../App";
 import { SportAndWorkoutSelector } from "./SportAndWorkoutSelector";
 import './goalsPanel.css'
 
+
+/**
+ * A DeadlineGoalForm komponens számára átadandó tulajdonságokat definiálja.
+ * Tartalmazza a választható sportágakat és edzéssablonokat,
+ * valamint a határidő alapú cél hozzáadását kezelő callback függvényt.
+ */
 export type DeadlineGoalFormProps = {
     sports: Sport[];
     workouts: Workout[];
     onAddDeadlineGoal: (workoutId: number, title: string, targetCount: number, deadline: string, remark?: string) => void;
 }
 
+
+/**
+ * Megjeleníti a határidő alapú cél létrehozására szolgáló űrlapot.
+ * Kezeli a cél adatainak megadását, a sportág és az edzéssablon
+ * kiválasztását, valamint az adatok továbbítását a callback függvénynek.
+ *
+ * @param sports - A rendszerben tárolt sportágak listája.
+ * @param workouts - A rendszerben tárolt edzéssablonok listája.
+ * @param onAddDeadlineGoal - Az új határidős cél hozzáadását kezelő callback függvény.
+ */
 export function DeadlineGoalForm({ sports, workouts, onAddDeadlineGoal }: DeadlineGoalFormProps) {
     const [selectedWorkoutId, setSelectedWorkoutId] = useState<number | null>(null);
     const [selectedSportId, setSelectedSportId] = useState<number | null>(null);
@@ -18,12 +34,25 @@ export function DeadlineGoalForm({ sports, workouts, onAddDeadlineGoal }: Deadli
     const [deadline, setDeadline] = useState("");
     const [remark, setRemark] = useState("");
 
+
+    /**
+     * Meghatározza az aktuális helyi dátumot YYYY-MM-DD formátumban.
+     *
+     * @returns Az aktuális helyi dátum szöveges formában.
+     */
     function getCurrentDate() {
         const now = new Date();
         const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
         return localDate.toISOString().slice(0, 10);
     }
 
+
+    /**
+     * Ellenőrzi a sportág, az edzéssablon és a határidő érvényességét,
+     * majd továbbítja a megtisztított és átalakított adatokat
+     * a cél hozzáadását kezelő callback függvénynek.
+     * Ezt követően alaphelyzetbe állítja az űrlap mezőit.
+     */
     function handleAddDeadlineGoal() {
         const cleanTitle = title.trim();
         const cleanTargetCount = targetCount.trim();

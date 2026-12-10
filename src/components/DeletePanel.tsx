@@ -6,6 +6,12 @@ import type { CountGoal } from "../App";
 import type { DeadlineGoal } from "../App";
 import './deletePanel.css'
 
+
+/**
+ * A DeletePanel komponens számára átadandó tulajdonságokat definiálja.
+ * Tartalmazza a törölhető sportágak, edzéssablonok, edzések és célok
+ * listáit, valamint az egyes elemtípusok törlését kezelő callback függvényeket.
+ */
 export type DeletePanelProps = {
     sports: Sport[];
     workouts: Workout[];
@@ -19,10 +25,34 @@ export type DeletePanelProps = {
     onDeleteDeadlineGoal: (id: number) => void;
 }
 
+
+/**
+ * Megjeleníti az alkalmazásban tárolt elemek törlésére szolgáló felületet.
+ * Lehetővé teszi a törlendő elemtípus és konkrét elem kiválasztását,
+ * majd megerősítést kér a törlési művelet végrehajtása előtt.
+ *
+ * @param sports - A rendszerben tárolt sportágak listája.
+ * @param workouts - A rendszerben tárolt edzéssablonok listája.
+ * @param trainings - A rendszerben rögzített edzések listája.
+ * @param countGoals - A gyakoriság alapú célok listája.
+ * @param deadlineGoals - A határidő alapú célok listája.
+ * @param onDeleteSport - A sportág törlését kezelő callback függvény.
+ * @param onDeleteWorkout - Az edzéssablon törlését kezelő callback függvény.
+ * @param onDeleteTraining - Az edzés törlését kezelő callback függvény.
+ * @param onDeleteCountGoal - A gyakoriság alapú cél törlését kezelő callback függvény.
+ * @param onDeleteDeadlineGoal - A határidő alapú cél törlését kezelő callback függvény.
+ */
 export function DeletePanel({ sports, workouts, trainings, countGoals, deadlineGoals, onDeleteSport, onDeleteWorkout, onDeleteTraining, onDeleteCountGoal, onDeleteDeadlineGoal }: DeletePanelProps) {
     const [selectedType, setSelectedType] = useState("sport");
     const [selectedId, setSelectedId] = useState<number | null>(null);
 
+
+    /**
+     * Ellenőrzi, hogy a felhasználó kiválasztott-e egy törlendő elemet,
+     * majd megerősítést kér a törlés végrehajtásához.
+     * Jóváhagyás esetén az elemtípusnak megfelelő callback függvényt
+     * hívja meg, végül visszaállítja a kiválasztott elem azonosítóját.
+     */
     function handleDelete() {
         if (selectedId === null) {
             return;
@@ -32,6 +62,7 @@ export function DeletePanel({ sports, workouts, trainings, countGoals, deadlineG
             return;
         }
 
+        // A kiválasztott elemtípus alapján meghívja a megfelelő törlési műveletet.
         switch (selectedType) {
             case "sport":
                 onDeleteSport(selectedId);

@@ -3,16 +3,38 @@ import type { Sport } from "../App";
 import type { Workout } from "../App";
 import './workoutForm.css'
 
+
+/**
+ * A WorkoutForm komponens számára átadandó tulajdonságokat definiálja.
+ * Tartalmazza a sportágak és edzéssablonok listáját, valamint
+ * az új edzéssablon hozzáadását kezelő callback függvényt.
+ */
 export type WorkoutFormProps = {
     sports: Sport[];
     workouts: Workout[];
     onAddWorkout: (sportId: number, name: string) => void;
 }
 
+
+/**
+ * Megjeleníti az új edzéssablon hozzáadására szolgáló űrlapot.
+ * Lehetővé teszi az edzéssablon nevének és a hozzá tartozó
+ * sportágnak a kiválasztását, valamint a meglévő edzéssablonok megtekintését.
+ *
+ * @param sports - A rendszerben tárolt sportágak listája.
+ * @param workouts - A rendszerben tárolt edzéssablonok listája.
+ * @param onAddWorkout - Az új edzéssablon hozzáadását kezelő callback függvény.
+ */
 export function WorkoutForm({ sports, workouts, onAddWorkout }: WorkoutFormProps) {
     const [name, setName] = useState("");
     const [selectedSportId, setSelectedSportId] = useState<number | null>(null);
 
+
+    /**
+     * Ellenőrzi a megadott edzéssablon nevét és a sportág kiválasztását.
+     * Érvényes adatok esetén meghívja a hozzáadást kezelő callback függvényt,
+     * majd alaphelyzetbe állítja az űrlap mezőit.
+     */
     function handleAddWorkout() {
         const cleanName = name.trim();
         if (cleanName.length === 0 || selectedSportId === null) {

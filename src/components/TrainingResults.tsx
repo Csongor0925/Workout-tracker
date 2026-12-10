@@ -5,6 +5,12 @@ import type { CountGoal } from "../App";
 import type { DeadlineGoal } from "../App";
 import './trainingHistory.css'
 
+
+/**
+ * A TrainingResults komponens számára átadandó tulajdonságokat definiálja.
+ * Tartalmazza a megjelenítendő edzéseket, valamint a hozzájuk kapcsolódó
+ * sportágak, edzéssablonok és célok listáit.
+ */
 export type TrainingResultsProps = {
     trainings: Training[];
     workouts: Workout[];
@@ -13,6 +19,18 @@ export type TrainingResultsProps = {
     deadlineGoals: DeadlineGoal[];
 };
 
+
+/**
+ * Megjeleníti az edzéselőzmények keresési és szűrési eredményeit.
+ * Az edzésekhez megkeresi a kapcsolódó sportágakat, edzéssablonokat
+ * és célokat, majd kártyák formájában jeleníti meg a részletes adatokat.
+ *
+ * @param trainings - A megjelenítendő edzések listája.
+ * @param workouts - A rendszerben tárolt edzéssablonok listája.
+ * @param sports - A rendszerben tárolt sportágak listája.
+ * @param countGoals - A gyakoriság alapú célok listája.
+ * @param deadlineGoals - A határidő alapú célok listája.
+ */
 export function TrainingResults({ trainings, workouts, sports, countGoals, deadlineGoals }: TrainingResultsProps) {
 
     return (
@@ -23,6 +41,7 @@ export function TrainingResults({ trainings, workouts, sports, countGoals, deadl
             )}
 
             {trainings.map((training, index) => {
+                // Az edzéshez tartozó edzéssablon, sportág és megfelelő típusú cél megkeresése.
                 const workout = workouts.find(workout => workout.id === training.workoutId);
                 const sport = sports.find(sport => sport.id === workout?.sportId);
                 const goal = training.goalType === "count"

@@ -9,7 +9,9 @@ import './trainingHistory.css'
 
 
 /**
- * A SportForm komponens számára átadandó tulajdonságokat definiálja.
+ * A TrainingHistory komponens számára átadandó tulajdonságokat definiálja.
+ * Tartalmazza a rögzített edzéseket, edzéssablonokat, sportágakat
+ * és a hozzájuk kapcsolódó célok listáit.
  */
 export type TrainingHistoryProps = {
     trainings: Training[];
@@ -19,13 +21,17 @@ export type TrainingHistoryProps = {
     deadlineGoals: DeadlineGoal[];
 }
 
+
 /**
- * Új sportág hozzáadására szolgáló űrlapot jelenít meg.
- * Lehetővé teszi egy új sportág nevének megadását, valamint
- * a rendszerben már szereplő sportágak megtekintését.
+ * Megjeleníti az edzéselőzmények keresésére és szűrésére szolgáló felületet.
+ * Lehetővé teszi az edzések sportág, edzéssablon, cím és dátum
+ * szerinti szűrését, majd megjeleníti a megfelelő találatokat.
  *
- * @param sport - A rendszerben jelenleg tárolt sportágak listája.
- * @param onAddSport - Az új sportág hozzáadását végző callbackfüggvény.
+ * @param trainings - A rendszerben rögzített edzések listája.
+ * @param workouts - A rendszerben tárolt edzéssablonok listája.
+ * @param sports - A rendszerben tárolt sportágak listája.
+ * @param countGoals - A gyakoriság alapú célok listája.
+ * @param deadlineGoals - A határidő alapú célok listája.
  */
 export function TrainingHistory({ trainings, workouts, sports, countGoals, deadlineGoals }: TrainingHistoryProps) {
     const [selectedCategory, setSelectedCategory] = useState("");
@@ -36,14 +42,15 @@ export function TrainingHistory({ trainings, workouts, sports, countGoals, deadl
     const [hasSearched, setHasSearched] = useState(false);
 
 
-    /**
-     * Ellenőrzi a megadott sportág nevét, majd megfelelő érték
-     * esetén továbbítja azt a szülőkomponensnek.
-     * A hozzáadás kezdeményezése után kiüríti a beviteli mezőt.
+      /**
+     * A kiválasztott kategória alapján meghatározza a vizsgálandó edzéseket,
+     * majd cím és dátum szerint tovább szűri őket.
+     * Az eredményt eltárolja, és jelzi a szűrés végrehajtását.
      */
     function handleFilterTrainings() {
         let results: Training[] = [];
 
+         // A kiinduló edzéslista meghatározása a kiválasztott kategória alapján.
         if (selectedCategory === "all") {
             results = trainings;
         }
@@ -64,6 +71,7 @@ export function TrainingHistory({ trainings, workouts, sports, countGoals, deadl
             results = trainings.filter(training => training.workoutId === selectedId);
         }
 
+        // A kiválasztott edzések további szűrése cím és dátum alapján.
         if (searchText !== "") {
             results = results.filter(training => training.title.toLowerCase().includes(searchText.toLowerCase()));
         }
@@ -76,6 +84,11 @@ export function TrainingHistory({ trainings, workouts, sports, countGoals, deadl
         setHasSearched(true);
     }
 
+    
+    /**
+     * Visszaállítja a szűrési feltételeket az alapértelmezett értékekre,
+     * törli a korábbi keresés állapotát és visszaállítja a teljes edzéslistát.
+     */
     function resetFilters() {
         setSelectedCategory("");
         setSelectedId(null);

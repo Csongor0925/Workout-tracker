@@ -2,6 +2,12 @@ import type { Sport } from "../App";
 import type { Workout } from "../App";
 import './trainingForm.css'
 
+
+/**
+ * A SportAndWorkoutSelector komponens számára átadandó tulajdonságokat definiálja.
+ * Tartalmazza a sportágak és edzéssablonok listáját, a kiválasztott azonosítókat,
+ * valamint a választások módosítását kezelő callback függvényeket.
+ */
 export type SportAndWorkoutSelectorProps = {
     sports: Sport[];
     workouts: Workout[];
@@ -12,6 +18,18 @@ export type SportAndWorkoutSelectorProps = {
 }
 
 
+/**
+ * Megjeleníti a sportág és az ahhoz tartozó edzéssablon kiválasztására
+ * szolgáló legördülő listákat.
+ * Sportágváltáskor törli a korábbi edzéssablon-kiválasztást.
+ *
+ * @param sports - A rendszerben tárolt sportágak listája.
+ * @param workouts - A rendszerben tárolt edzéssablonok listája.
+ * @param selectedSportId - A kiválasztott sportág azonosítója.
+ * @param selectedWorkoutId - A kiválasztott edzéssablon azonosítója.
+ * @param onSportChange - A sportágválasztást kezelő callback függvény.
+ * @param onWorkoutChange - Az edzéssablon-választást kezelő callback függvény.
+ */
 export function SportAndWorkoutSelector({ sports, workouts, selectedSportId, selectedWorkoutId, onSportChange, onWorkoutChange }: SportAndWorkoutSelectorProps) {
 
     const filteredWorkouts = workouts.filter(workout => workout.sportId === selectedSportId);
