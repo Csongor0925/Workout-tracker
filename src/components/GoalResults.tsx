@@ -59,7 +59,7 @@ export function GoalResult({ sports, workouts, goals }: GoalResultsProps) {
                 const weeklyNeeded = weeksLeft > 0 ? Math.ceil(remainingTrainings / weeksLeft) : 0;
 
                 return (
-                    <div key={goalKey} className=" card goalCard">
+                    <div key={goalKey} className="card goalCard">
                         <h4>{index + 1}. találat</h4>
                         <p>Cím: {goal.title}</p>
                         <p>Sportág: {sport.name}</p>

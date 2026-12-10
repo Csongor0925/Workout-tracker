@@ -62,7 +62,7 @@ export function GoalsList({ sports, workouts, countGoals, deadlineGoals }: Goals
 
         // A kiválasztott céltömb további szűrése a megadott feltételek alapján.
         if (selectedStatus !== "") {
-            results = results.filter(result => result.status === selectedStatus);
+            results = results.filter(goal => goal.status === selectedStatus);
         }
 
         if (searchText !== "") {

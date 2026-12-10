@@ -155,7 +155,7 @@ npm install
 ### 2. Fejlesztői szerver indítása
 
 ```bash
-npm run dev
+npm start
 ```
 
 A terminálban megjelenő helyi címen az alkalmazás böngészőből elérhető.
